@@ -1,79 +1,84 @@
 import React from 'react';
-import { View, Text, TextInput, TouchableOpacity, Image, StatusBar } from 'react-native';
-import { styled } from 'nativewind';
-import { Link } from 'expo-router'; // Assuming you might want to navigate away on success
-
-const StyledView = styled(View);
-const StyledText = styled(Text);
-const StyledTextInput = styled(TextInput);
-const StyledTouchableOpacity = styled(TouchableOpacity);
-const StyledImage = styled(Image);
+import { View, Text, TextInput, TouchableOpacity, Image, StatusBar, StyleSheet } from 'react-native';
+import '../global.css'; // Import global CSS for NativeWind
 
 const LoginScreen = () => {
   return (
-    <StyledView className="flex-1 items-center justify-center bg-green-50 p-6">
-      <StatusBar barStyle="dark-content" />
+    <View className="flex-1 items-center justify-center bg-green-50 p-6">
+      <StatusBar barStyle="dark-content" backgroundColor="#f0fdf4" /> {/* green-50 */}
 
-      <StyledView className="absolute top-16 left-6 flex-row items-center">
-        <StyledImage
-          source={{ uri: 'https://via.placeholder.com/50x50/22c55e/ffffff?Text=Logo' }}
-          className="h-12 w-12 mr-3 rounded-full"
+      <View className="absolute top-16 left-6 flex-row items-center md:top-20 md:left-10">
+        <Image
+          source={{ uri: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0w6qiEjDWopTV3tllAh_sKaQbe3dI588aJA&s' }} // Slightly larger logo
+          className="h-12 w-12 mr-3 rounded-full md:h-14 md:w-14"
         />
-        <StyledText className="text-3xl font-bold text-green-700">Company Name</StyledText>
-      </StyledView>
+        <Text className="text-2xl font-bold text-green-700 md:text-3xl">Company Name</Text>
+      </View>
 
-      <StyledView className="w-full max-w-sm bg-white p-8 rounded-xl shadow-2xl">
-        <StyledText className="text-4xl font-bold text-center text-green-600 mb-8">
+      <View className="w-full max-w-sm bg-white p-8 rounded-xl shadow-2xl">
+        <Text className="text-3xl font-bold text-center text-green-600 mb-8 md:text-4xl">
           Login
-        </StyledText>
+        </Text>
 
-        <StyledView className="mb-5">
-          <StyledText className="text-sm font-semibold text-gray-700 mb-1 ml-1">Username</StyledText>
-          <StyledTextInput
-            className="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 sm:text-sm"
+        <View className="mb-5">
+          <Text className="text-base font-semibold text-gray-700 mb-1 ml-1">Username</Text>
+          <TextInput
+            className="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg text-base
+                       focus:border-green-500 focus:ring-2 focus:ring-green-500 bg-white text-gray-900"
             placeholder="Enter your username"
             placeholderTextColor="#9ca3af" // gray-400
+            // value={username}
+            // onChangeText={setUsername}
           />
-        </StyledView>
+        </View>
 
-        <StyledView className="mb-6">
-          <StyledText className="text-sm font-semibold text-gray-700 mb-1 ml-1">Password</StyledText>
-          <StyledTextInput
-            className="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 sm:text-sm"
+        <View className="mb-6">
+          <Text className="text-base font-semibold text-gray-700 mb-1 ml-1">Password</Text>
+          <TextInput
+            className="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg text-base
+                       focus:border-green-500 focus:ring-2 focus:ring-green-500 bg-white text-gray-900"
             placeholder="Enter your password"
             placeholderTextColor="#9ca3af" // gray-400
             secureTextEntry
+            // value={password}
+            // onChangeText={setPassword}
           />
-        </StyledView>
+        </View>
 
-        <StyledTouchableOpacity className="w-full bg-green-600 hover:bg-green-700 py-3 rounded-lg shadow-md active:bg-green-800">
-          <StyledText className="text-white text-center font-semibold text-lg">
+        <TouchableOpacity
+          className="w-full bg-green-600 py-3.5 rounded-lg shadow-md active:bg-green-700"
+          // onPress={handleSignIn}
+        >
+          <Text className="text-white text-center font-semibold text-lg">
             Sign In
-          </StyledText>
-        </StyledTouchableOpacity>
+          </Text>
+        </TouchableOpacity>
 
-        <StyledView className="mt-6 items-center">
-          <StyledText className="text-sm text-gray-600 mb-2">Or</StyledText>
-          <StyledTouchableOpacity className="w-full flex-row items-center justify-center py-3 px-4 border border-green-300 rounded-lg bg-white hover:bg-green-50 active:bg-green-100">
-            {/* Placeholder for QR Code Icon - Using a simple text for now */}
-            {/* You can replace this with an actual Icon component if you have one installed e.g. from expo/vector-icons */}
-            <StyledText className="text-green-500 text-xl mr-2">▣</StyledText>
-            <StyledText className="text-green-700 font-medium">
+        <View className="mt-6 items-center">
+          <Text className="text-sm text-gray-600 mb-3">Or</Text>
+          <TouchableOpacity
+            className="w-full flex-row items-center justify-center py-3 px-4 border border-green-300 rounded-lg bg-white active:bg-green-100"
+            // onPress={handleQrSignIn}
+          >
+            {/* Simple Unicode QR Code-like symbol. Replace with an <Image> or SVG icon if available */}
+            <Text className="text-green-600 text-2xl mr-2.5">▣</Text>
+            <Text className="text-green-700 font-medium text-base">
               Sign in with QR code
-            </StyledText>
-          </StyledTouchableOpacity>
-        </StyledView>
-      </StyledView>
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </View>
 
-      {/* Example of navigation, you can remove or adapt it */}
-      {/* <Link href="/home" asChild>
-        <StyledTouchableOpacity className="mt-8">
-          <StyledText className="text-green-600">Go to Home (Test Link)</StyledText>
-        </StyledTouchableOpacity>
-      </Link> */}
-
-    </StyledView>
+      <View className="absolute bottom-6">
+        <Text className="text-sm text-green-700/80">
+          © {new Date().getFullYear()} Company Name. All rights reserved.
+        </Text>
+      </View>
+    </View>
   );
 };
 
 export default LoginScreen;
+
+// You can add StyleSheet entries here if needed for styles not achievable with Tailwind
+// const styles = StyleSheet.create({});
