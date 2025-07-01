@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet, SafeAreaView, StatusBar } from 'react-native';
+import { View, StyleSheet, SafeAreaView, StatusBar, Platform } from 'react-native'; // Added Platform
 import Logo from './Logo';
 
 const Layout = ({ children, showLogo = true }) => {
