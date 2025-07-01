@@ -2,16 +2,19 @@ import React from 'react';
 import { View, Text, StyleSheet, Alert } from 'react-native';
 import Layout from '../components/Layout';
 import Button from '../components/Button';
+import { useRouter } from 'expo-router'; // Import useRouter
 // For actual QR scanning, you'd use a library like 'expo-camera' or 'react-native-camera'
 // and 'expo-barcode-scanner' or a similar barcode scanning utility.
 // This is a placeholder for the UI.
 
-const LoginQRScreen = ({ navigation }) => {
+const LoginQRScreen = () => { // Removed navigation prop
+  const router = useRouter(); // Initialize router
+
   const handleScanQRCode = () => {
     // Placeholder for QR scan logic
     Alert.alert('QR Scanner', 'QR Scanner would open here.');
     // On successful scan and login:
-    // navigation.navigate('MainMenu');
+    // router.push('/mainMenu');
   };
 
   return (
@@ -30,14 +33,14 @@ const LoginQRScreen = ({ navigation }) => {
 
       <Button
         title="Sign In with Username"
-        onPress={() => navigation.navigate('Login')}
+        onPress={() => router.push('/login')} // Changed to router.push
         type="secondary"
       />
 
       <View style={styles.alternativeActionsContainer}>
         <Button title="Turn Off" onPress={() => Alert.alert('System', 'Turn Off pressed.')} type="alternative" style={styles.alternativeButton} />
         <Button title="Synchronize" onPress={() => Alert.alert('System', 'Synchronize pressed.')} type="alternative" style={styles.alternativeButton} />
-        <Button title="Query Product" onPress={() => navigation.navigate('QueryProduct')} type="alternative" style={styles.alternativeButton} />
+        <Button title="Query Product" onPress={() => router.push('/queryProduct')} type="alternative" style={styles.alternativeButton} />
       </View>
     </Layout>
   );

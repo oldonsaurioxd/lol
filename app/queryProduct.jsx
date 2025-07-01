@@ -3,8 +3,10 @@ import { View, Text, StyleSheet, Alert, TextInput } from 'react-native';
 import Layout from '../components/Layout';
 import Button from '../components/Button';
 import NumericPad from '../components/NumericPad';
+import { useRouter } from 'expo-router'; // Import useRouter
 
-const QueryProductScreen = ({ navigation }) => {
+const QueryProductScreen = () => { // Removed navigation prop
+  const router = useRouter(); // Initialize router
   const [manualCode, setManualCode] = useState('');
   const [showNumericPad, setShowNumericPad] = useState(false);
 
@@ -12,8 +14,8 @@ const QueryProductScreen = ({ navigation }) => {
     // Placeholder for QR scan logic for products
     Alert.alert('Product QR Scanner', 'Product QR Scanner would open here.');
     // On successful scan:
-    // const productInfo = { name: "Scanned Product", ... };
-    // navigation.navigate('ProductInfo', { product: productInfo });
+    // const productInfo = { name: "Scanned Product", id: "XYZ" }; // Include an ID or unique key
+    // router.push({ pathname: '/productInfo', params: { productId: productInfo.id } });
   };
 
   const handleManualCodeSubmit = () => {
@@ -23,8 +25,8 @@ const QueryProductScreen = ({ navigation }) => {
     }
     // Placeholder for fetching product info with manual code
     Alert.alert('Manual Code Search', `Searching for product code: ${manualCode}`);
-    // const productInfo = { name: `Product ${manualCode}`, ... };
-    // navigation.navigate('ProductInfo', { product: productInfo });
+    // const productInfo = { name: `Product ${manualCode}`, id: manualCode }; // Include an ID
+    // router.push({ pathname: '/productInfo', params: { productId: productInfo.id } });
     setManualCode('');
     setShowNumericPad(false);
   };
@@ -75,7 +77,7 @@ const QueryProductScreen = ({ navigation }) => {
 
       <View style={styles.navigationButtons}>
         <Button title="Cancel" onPress={() => Alert.alert('Cancelled', 'Query cancelled by user.')} type="alternative" />
-        <Button title="Back" onPress={() => navigation.goBack()} type="secondary" />
+        <Button title="Back" onPress={() => router.back()} type="secondary" />
       </View>
     </Layout>
   );
