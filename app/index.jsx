@@ -1,23 +1,34 @@
-import { StyleSheet, Text, View } from 'react-native'
-import React from 'react'
-import '../global.css';
-import { Link } from 'expo-router'; // Import Link for navigation
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+import LoginScreen from './screens/LoginScreen';
+import LoginQRScreen from './screens/LoginQRScreen';
+import QueryProductScreen from './screens/QueryProductScreen';
+import ProductInfoScreen from './screens/ProductInfoScreen';
+import MainMenuScreen from './screens/MainMenuScreen';
+import TakeOutProductMenuScreen from './screens/TakeOutProductMenuScreen';
+import '../global.css'; // Assuming this sets up Tailwind or global styles
 
-const Home = () => {
+const Stack = createStackNavigator();
+
+const AppNavigator = () => {
   return (
-    <View>
-      <Text className="text-3xl font-bold underline text-center mt-10">
-        Hello world!    
-        </Text> 
-        // create button to go to /login
-        <Link href="/login" className="mt-5 bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-full text-center">
-        Go to Login
-        </Link>
+    <NavigationContainer independent={true}>
+      <Stack.Navigator
+        initialRouteName="Login"
+        screenOptions={{
+          headerShown: false, // Hiding header for all screens as Layout handles logo
+        }}
+      >
+        <Stack.Screen name="Login" component={LoginScreen} />
+        <Stack.Screen name="LoginQR" component={LoginQRScreen} />
+        <Stack.Screen name="QueryProduct" component={QueryProductScreen} />
+        <Stack.Screen name="ProductInfo" component={ProductInfoScreen} />
+        <Stack.Screen name="MainMenu" component={MainMenuScreen} />
+        <Stack.Screen name="TakeOutProductMenu" component={TakeOutProductMenuScreen} />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+};
 
-    </View>
-  )
-}
-
-export default Home
-
-const styles = StyleSheet.create({})
+export default AppNavigator;

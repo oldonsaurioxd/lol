@@ -1,0 +1,36 @@
+import React from 'react';
+import { View, StyleSheet, SafeAreaView, StatusBar } from 'react-native';
+import Logo from './Logo';
+
+const Layout = ({ children, showLogo = true }) => {
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
+      <View style={styles.container}>
+        {showLogo && <Logo />}
+        <View style={styles.content}>
+          {children}
+        </View>
+      </View>
+    </SafeAreaView>
+  );
+};
+
+const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: '#FFFFFF', // Background for the entire app
+  },
+  container: {
+    flex: 1,
+    paddingHorizontal: 20,
+    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0, // Handle Android status bar
+  },
+  content: {
+    flex: 1,
+    justifyContent: 'center', // Center content vertically by default
+    alignItems: 'center', // Center content horizontally by default
+  },
+});
+
+export default Layout;
