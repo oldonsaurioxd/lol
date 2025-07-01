@@ -1,0 +1,61 @@
+﻿App for Tablet, horizontal preference but must work for vertical also
+
+
+Page 1: Login with Username
+
+
+* Company Logo
+* Username Select From list (mock data for now)
+* Password (Numeric, open custom numeric pad)
+* Option to sign in with QR Code
+* Submit Button
+* Turn Off Button (alterative option)
+* Syncronize Button  (alterative option)
+* Query Product button  (alterative option)
+
+
+Page 2: Login with QR
+        
+* Company Logo
+* Intuitive page were user understands to scan qr code
+* Option to sign in with Username
+* Submit Button
+* Turn Off Button (alterative option)
+* Syncronize Button  (alterative option)
+* Query Product button  (alterative option)
+
+
+Page 3: Query Product Page
+
+
+* Company Logo
+* Intuitive page that shows the user to scan the qr code of a product
+* Cancel Button
+* Manual code input button (custom numeric pad input)
+* Back button
+
+
+Page 4: Product Info Page
+
+
+* Company logo
+* Product Name
+* List of amount of product on each storage rooms
+* Amount of product on the container scanned
+* Back button
+
+
+Page 5: Main Menu
+
+
+* Company Logo
+* Back Button
+* 3 big options: 1. Take out Product, 2. Take In Product, 3. Exchange
+
+
+Page 6: Menu For Taking Out Product
+
+
+* Company Logo
+* Back Button
+* 2 Options: 1. Work On Order, 2. Work Without Order
