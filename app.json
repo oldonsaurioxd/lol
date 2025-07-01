@@ -26,8 +26,7 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      // "expo-router" // Temporarily comment out to see if it affects the Metro issue
-    ],
-    "entryPoint": "./app/index.jsx"
+      "expo-router"
+    ]
   }
 }

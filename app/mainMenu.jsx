@@ -2,8 +2,11 @@ import React from 'react';
 import { View, Text, StyleSheet, Alert } from 'react-native';
 import Layout from '../components/Layout';
 import Button from '../components/Button';
+import { useRouter } from 'expo-router'; // Import useRouter
 
-const MainMenuScreen = ({ navigation }) => {
+const MainMenuScreen = () => { // Removed navigation prop
+  const router = useRouter(); // Initialize router
+
   return (
     <Layout>
       <Text style={styles.title}>Main Menu</Text>
@@ -11,7 +14,7 @@ const MainMenuScreen = ({ navigation }) => {
       <View style={styles.buttonContainer}>
         <Button
           title="Take Out Product"
-          onPress={() => navigation.navigate('TakeOutProductMenu')}
+          onPress={() => router.push('/takeOutProductMenu')} // Changed to router.push
           style={styles.menuButton}
           textStyle={styles.menuButtonText}
         />
@@ -31,7 +34,7 @@ const MainMenuScreen = ({ navigation }) => {
 
       <Button
         title="Back to Login"
-        onPress={() => navigation.navigate('Login')} // Or pop to top if using a stack navigator appropriately
+        onPress={() => router.replace('/login')} // Changed to router.replace to clear history
         type="secondary"
         style={styles.backButton}
       />

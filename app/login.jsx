@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, StyleSheet, Alert } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
+import { useRouter } from 'expo-router'; // Import useRouter
 import Layout from '../components/Layout';
 import Button from '../components/Button';
 import NumericPad from '../components/NumericPad';
@@ -12,7 +13,8 @@ const mockUsers = [
   { id: '3', name: 'User Gamma' },
 ];
 
-const LoginScreen = ({ navigation }) => {
+const LoginScreen = () => { // Removed navigation prop
+  const router = useRouter(); // Initialize router
   const [selectedUser, setSelectedUser] = useState(mockUsers[0]?.id);
   const [password, setPassword] = useState('');
   const [showNumericPad, setShowNumericPad] = useState(false);
@@ -49,7 +51,7 @@ const LoginScreen = ({ navigation }) => {
     console.log('Login attempt:', { username: mockUsers.find(u => u.id === selectedUser)?.name, password });
     Alert.alert('Login Success', `Welcome ${mockUsers.find(u => u.id === selectedUser)?.name}!`);
     // Navigate to Main Menu on successful login
-    navigation.navigate('MainMenu');
+    router.push('/mainMenu'); // Changed to router.push
   };
 
   return (
@@ -97,14 +99,14 @@ const LoginScreen = ({ navigation }) => {
 
       <Button
         title="Sign In with QR Code"
-        onPress={() => navigation.navigate('LoginQR')}
+        onPress={() => router.push('/loginQR')} // Changed to router.push
         type="secondary"
       />
 
       <View style={styles.alternativeActionsContainer}>
         <Button title="Turn Off" onPress={() => Alert.alert('System', 'Turn Off pressed.')} type="alternative" style={styles.alternativeButton} />
         <Button title="Synchronize" onPress={() => Alert.alert('System', 'Synchronize pressed.')} type="alternative" style={styles.alternativeButton} />
-        <Button title="Query Product" onPress={() => navigation.navigate('QueryProduct')} type="alternative" style={styles.alternativeButton} />
+        <Button title="Query Product" onPress={() => router.push('/queryProduct')} type="alternative" style={styles.alternativeButton} />
       </View>
     </Layout>
   );

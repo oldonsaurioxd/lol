@@ -2,21 +2,39 @@ import React from 'react';
 import { View, Text, StyleSheet, FlatList } from 'react-native';
 import Layout from '../components/Layout';
 import Button from '../components/Button';
+import { useRouter, useLocalSearchParams } from 'expo-router'; // Import hooks
 
-// Mock data - in a real app, this would come from props/navigation params
-const mockProductData = {
-  name: 'Sample Product Alpha',
-  storageRooms: [
-    { id: 'sr1', name: 'Storage Room A', quantity: 150 },
-    { id: 'sr2', name: 'Storage Room B', quantity: 80 },
-    { id: 'sr3', name: 'Cold Storage 1', quantity: 200 },
-  ],
-  scannedContainerAmount: 25,
+// Mock data - in a real app, this would come from a data source based on params
+const mockProducts = {
+  "XYZ": {
+    name: 'Sample Product Alpha (XYZ)',
+    storageRooms: [
+      { id: 'sr1', name: 'Storage Room A', quantity: 150 },
+      { id: 'sr2', name: 'Storage Room B', quantity: 80 },
+      { id: 'sr3', name: 'Cold Storage 1', quantity: 200 },
+    ],
+    scannedContainerAmount: 25,
+  },
+  "123": {
+    name: 'Product Manual (123)',
+    storageRooms: [
+      { id: 'sr4', name: 'Warehouse 3', quantity: 500 },
+    ],
+    scannedContainerAmount: 50,
+  }
 };
 
-const ProductInfoScreen = ({ route, navigation }) => {
-  // const { product } = route.params; // Uncomment when navigation is fully set up
-  const product = mockProductData; // Using mock data for now
+const ProductInfoScreen = () => { // Removed route and navigation props
+  const router = useRouter(); // Initialize router
+  const params = useLocalSearchParams(); // Get route params
+  const { productId } = params;
+
+  // Fetch product data based on productId, or use a default/fallback
+  const product = mockProducts[productId] || {
+    name: 'Product Not Found',
+    storageRooms: [],
+    scannedContainerAmount: 0,
+  };
 
   const renderStorageItem = ({ item }) => (
     <View style={styles.storageItem}>
@@ -50,7 +68,7 @@ const ProductInfoScreen = ({ route, navigation }) => {
 
       <Button
         title="Back"
-        onPress={() => navigation.goBack()}
+        onPress={() => router.back()} // Changed to router.back
         style={styles.backButton}
         type="secondary"
       />
