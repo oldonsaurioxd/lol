@@ -1,171 +1,194 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, StyleSheet, Alert } from 'react-native';
-import { Picker } from '@react-native-picker/picker';
-import { useRouter } from 'expo-router'; // Import useRouter
-import Layout from '../components/Layout';
-import Button from '../components/Button';
-import NumericPad from '../components/NumericPad';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  SafeAreaView,
+  StatusBar,
+  Image,
+  Alert,
+} from 'react-native';
+import { User, Lock, QrCode, Monitor, Power, Search, ChevronDown } from 'lucide-react-native';
+import { useRouter } from 'expo-router'; // Import useRouter for navigation
+import NumericPad from './components/NumericPad';
+import UserSelect from './components/UserSelect';
 
-// Mock data for usernames
-const mockUsers = [
-  { id: '1', name: 'User Alpha' },
-  { id: '2', name: 'User Beta' },
-  { id: '3', name: 'User Gamma' },
-];
 
-const LoginScreen = () => { // Removed navigation prop
-  const router = useRouter(); // Initialize router
-  const [selectedUser, setSelectedUser] = useState(mockUsers[0]?.id);
+export default function Login() {
+  const router = useRouter(); // Initialize the router for navigation
+  const [selectedUser, setSelectedUser] = useState(null);
   const [password, setPassword] = useState('');
-  const [showNumericPad, setShowNumericPad] = useState(false);
+  const [showUserModal, setShowUserModal] = useState(false);
+  const [showKeypad, setShowKeypad] = useState(false);
 
-  const handlePasswordChange = (value) => {
-    setPassword(value);
+  const handleUserSelect = (user) => {
+    setSelectedUser(user);
+    setShowUserModal(false);
   };
 
-  const handleNumericKeyPress = (key) => {
-    setPassword(password + key);
-  };
-
-  const handleNumericBackspace = () => {
-    setPassword(password.slice(0, -1));
-  };
-
-  const handleNumericSubmit = () => {
-    // Potentially validate password length or format here
-    setShowNumericPad(false);
-    handleSubmit(); // Or just hide pad and let user click submit
-  };
-
-  const handleSubmit = () => {
-    // Basic validation
-    if (!selectedUser) {
-      Alert.alert('Error', 'Please select a username.');
-      return;
+  const handleNumberPress = (number) => {
+    if (password.length < 6) {
+      setPassword(prev => prev + number);
     }
-    if (!password) {
-      Alert.alert('Error', 'Please enter your password.');
-      return;
+  };
+
+  const handleDelete = () => {
+    setPassword(prev => prev.slice(0, -1));
+  };
+
+  const handleConfirm = () => {
+    setShowKeypad(false);
+  };
+
+  const handleLogin = () => {
+    if (selectedUser && password) {
+      // Handle login logic here
+      console.log('Login attempt:', { user: selectedUser, password });
+      router.push('/mainMenu'); // Navigate to main menu on successful login
+
     }
-    // Mock login logic
-    console.log('Login attempt:', { username: mockUsers.find(u => u.id === selectedUser)?.name, password });
-    Alert.alert('Login Success', `Welcome ${mockUsers.find(u => u.id === selectedUser)?.name}!`);
-    // Navigate to Main Menu on successful login
-    router.push('/mainMenu'); // Changed to router.push
+  };
+
+  const handleQRLogin = () => {
+    router.push('/loginQR'); // Navigate to QR login screen
+  };
+
+  const handleSync = () => {
+    console.log('Sync button pressed');
+  };
+
+  const handleCloseApp = () => {
+    console.log('Close app button pressed');
+  };
+
+  const handleConsultProduct = () => {
+    router.push('/consultar-producto'); // Navigate to consult product screen
   };
 
   return (
-    <Layout>
-      <Text style={styles.title}>Login</Text>
+    <SafeAreaView className="flex-1 bg-green-500 flex-col w-full  justify-between"> 
+      <StatusBar barStyle="light-content" backgroundColor="#22c55e" />
+      
+      {/* Header */}
+      <View className="flex-row items-center justify-end p-4 pb-0">
+        <TouchableOpacity 
+          onPress={handleSync}
+          className="items-center"
+        >
+          <Monitor size={18} color="white" />
+          <Text className="text-white font-bold text-sm mt-2">SINCRONIZAR</Text>
+        </TouchableOpacity>
+      </View>
 
-      <View style={styles.inputContainer}>
-        <Text style={styles.label}>Username</Text>
-        <View style={styles.pickerContainer}>
-          <Picker
-            selectedValue={selectedUser}
-            onValueChange={(itemValue) => setSelectedUser(itemValue)}
-            style={styles.picker}
-          >
-            {mockUsers.map(user => (
-              <Picker.Item key={user.id} label={user.name} value={user.id} />
-            ))}
-          </Picker>
+      {/* Main Content - Expanded */}
+      <View className="justify-around px-6 py-4 h-[80%]">
+        <View className="bg-white rounded-3xl p-4 boxShadow-lg flex-1  justify-between">
+          {/* Logo Image */}
+          <View className=" items-center ">
+            <Image 
+              source={require('../assets/ailow.png')}
+              className="max-w-[260px]"
+              resizeMode="contain"
+
+            />
+          </View>
+
+          {/* User Selection */}
+          <View className="flex-col items-start w-full max-h-[80%]">
+            <TouchableOpacity
+              onPress={() => setShowUserModal(true)}
+              className="flex-row items-center p-5 bg-gray-200 rounded-xl mb-6 w-full "
+            >
+              <User size={22} color="#6b7280" />
+              <Text className={`flex-1 ml-4 text-md font-bold ${selectedUser ? 'text-gray-800 font-medium' : 'text-gray-400'}`}>
+                {selectedUser ? selectedUser.name : 'SELECCIONAR USUARIO'}
+              </Text>
+              <ChevronDown size={22} color="#6b7280" />
+            </TouchableOpacity>
+
+            {/* Password Input */}
+            <TouchableOpacity
+              onPress={() => setShowKeypad(true)}
+              className="flex-row items-center p-5 bg-gray-200 rounded-xl mb-8 w-full"
+            >
+              <Lock size={22} color="#6b7280" />
+              <View className="flex-1 ml-4">
+                {password ? (
+                  <View className="flex-row">
+                    {[...Array(password.length)].map((_, index) => (
+                      <Text key={index} className="text-gray-800 text-xl mr-2">•</Text>
+                    ))}
+                  </View>
+                ) : (
+                  <Text className="text-gray-400 text-md font-bold">CONTRASEÑA</Text>
+                )}
+              </View>
+            </TouchableOpacity>
+          </View>
+
+          {/* Login Button */}
+          <View className="flex-col items-start w-full p-4 rounded-xl">
+            <TouchableOpacity
+              onPress={handleLogin}
+              className={`p-5 w-full rounded-xl flex-row items-center justify-center mb-4 max-h-12 ${
+                selectedUser && password.length == 6 ? 'bg-green-500' : 'bg-gray-300'
+              }`}
+              disabled={!selectedUser || !password}
+            >
+              <Text className="text-white font-bold text-lg">INGRESAR</Text>
+            </TouchableOpacity>
+
+            {/* QR Login Button */}
+            <TouchableOpacity
+              onPress={handleQRLogin}
+              className="p-5 w-full rounded-xl flex-row items-center justify-center max-h-12 mb-4 bg-gray-100 border-2 border-green-500"
+            >
+              <QrCode size={26} color="#22c55e" />
+              <Text className="text-green-500 font-bold text-lg ml-3">INGRESAR CON QR</Text>
+            </TouchableOpacity>
+          </View>
         </View>
       </View>
 
-      <View style={styles.inputContainer}>
-        <Text style={styles.label}>Password (Numeric)</Text>
-        <TextInput
-          style={styles.input}
-          value={password}
-          placeholder="Enter numeric password"
-          secureTextEntry
-          keyboardType="numeric" // Fallback for devices, though we use custom pad
-          onFocus={() => setShowNumericPad(true)} // Show custom pad on focus
-          showSoftInputOnFocus={false} // Hide default keyboard
-          onChangeText={handlePasswordChange} // Allows direct input if needed, or can be disabled
-        />
+      {/* Bottom Navigation */}
+      <View className="flex-row justify-between pb-4 pl-4 w-full px-2 pt-2 ">
+        <TouchableOpacity 
+          onPress={handleCloseApp}
+          className="items-center"
+        >
+          <Power size={20} color="white" />
+          <Text className="text-white text-xs mt-1 font-bold">CERRAR</Text>
+          <Text className="text-white text-xs font-bold">APLICACIÓN</Text>
+        </TouchableOpacity>
+        
+        <Text className="text-white text-xs self-end">Versión ST1.4.0</Text>
+        
+        <TouchableOpacity 
+          onPress={handleConsultProduct}
+          className="items-center"
+        >
+          <Search size={20} color="white" />
+          <Text className="text-white text-xs mt-1 font-bold">CONSULTAR</Text>
+          <Text className="text-white text-xs font-bold">PRODUCTO</Text>
+        </TouchableOpacity>
       </View>
 
-      {showNumericPad && (
-        <NumericPad
-          onKeyPress={handleNumericKeyPress}
-          onBackspace={handleNumericBackspace}
-          onSubmit={handleNumericSubmit}
-        />
-      )}
-
-      <Button title="Sign In" onPress={handleSubmit} style={styles.signInButton} />
-
-      <Button
-        title="Sign In with QR Code"
-        onPress={() => router.push('/loginQR')} // Changed to router.push
-        type="secondary"
+      {/* Modals */}
+      <UserSelect
+        visible={showUserModal}
+        onClose={() => setShowUserModal(false)}
+        onSelectUser={handleUserSelect}
+        selectedUser={selectedUser}
       />
 
-      <View style={styles.alternativeActionsContainer}>
-        <Button title="Turn Off" onPress={() => Alert.alert('System', 'Turn Off pressed.')} type="alternative" style={styles.alternativeButton} />
-        <Button title="Synchronize" onPress={() => Alert.alert('System', 'Synchronize pressed.')} type="alternative" style={styles.alternativeButton} />
-        <Button title="Query Product" onPress={() => router.push('/queryProduct')} type="alternative" style={styles.alternativeButton} />
-      </View>
-    </Layout>
+      <NumericPad
+        visible={showKeypad}
+        onClose={() => setShowKeypad(false)}
+        onNumberPress={handleNumberPress}
+        onDelete={handleDelete}
+        onConfirm={handleConfirm}
+        password={password}
+      />
+    </SafeAreaView>
   );
-};
-
-const styles = StyleSheet.create({
-  title: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 30,
-    textAlign: 'center',
-  },
-  inputContainer: {
-    width: '100%',
-    marginBottom: 20,
-    maxWidth: 400, // Max width for input fields
-  },
-  label: {
-    fontSize: 16,
-    color: '#555',
-    marginBottom: 5,
-  },
-  pickerContainer: {
-    borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
-    backgroundColor: '#f9f9f9',
-  },
-  picker: {
-    height: 50,
-    width: '100%',
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
-    paddingHorizontal: 15,
-    paddingVertical: 12,
-    fontSize: 16,
-    backgroundColor: '#f9f9f9',
-    height: 50,
-  },
-  signInButton: {
-    marginTop: 20,
-  },
-  alternativeActionsContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    width: '100%',
-    marginTop: 20,
-    maxWidth: 600, // Max width for alternative buttons container
-    flexWrap: 'wrap', // Allow buttons to wrap on smaller screens if necessary
-  },
-  alternativeButton: {
-    marginHorizontal: 5, // Add some space between alternative buttons
-    flexGrow: 1, // Allow buttons to grow and fill space
-    minWidth: 150, // Ensure alternative buttons are also reasonably large
-  },
-});
-
-export default LoginScreen;
+}

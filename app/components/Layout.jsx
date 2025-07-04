@@ -5,9 +5,9 @@ import Logo from './Logo';
 const Layout = ({ children, showLogo = true }) => {
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
+      <StatusBar barStyle="dark-content" backgroundColor="#4CAF50" />
       <View style={styles.container}>
-        {showLogo && <Logo />}
+        {/*{showLogo && <Logo />}*/}
         <View style={styles.content}>
           {children}
         </View>
@@ -19,7 +19,7 @@ const Layout = ({ children, showLogo = true }) => {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#FFFFFF', // Background for the entire app
+    backgroundColor: '#4CAF50', // Background for the entire app
   },
   container: {
     flex: 1,
@@ -30,6 +30,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center', // Center content vertically by default
     alignItems: 'center', // Center content horizontally by default
+    backgroundColor: '#4CAF50', // White background for the content area
   },
 });
 

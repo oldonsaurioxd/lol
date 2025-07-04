@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Alert } from 'react-native';
-import Layout from '../components/Layout';
-import Button from '../components/Button';
+import Layout from './components/Layout';
+import Button from './components/Button';
 import { useRouter } from 'expo-router'; // Import useRouter
 
 const TakeOutProductMenuScreen = () => { // Removed navigation prop

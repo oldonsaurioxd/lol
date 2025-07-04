@@ -13,7 +13,7 @@ module.exports = {
         'primary-dark': '#388E3C',
         'primary-light': '#C8E6C9',
         accent: '#FFC107', // An accent color if needed
-        background: '#FFFFFF',
+        background: '#4CAF50',
         text: '#333333',
         'text-light': '#555555',
         border: '#DDDDDD',

@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, FlatList } from 'react-native';
-import Layout from '../components/Layout';
-import Button from '../components/Button';
+import Layout from './components/Layout';
+import Button from './components/Button';
 import { useRouter, useLocalSearchParams } from 'expo-router'; // Import hooks
 
 // Mock data - in a real app, this would come from a data source based on params
