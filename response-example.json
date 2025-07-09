@@ -1,0 +1,1119 @@
+{
+  "status": "success",
+  "data": {
+    "customers": [
+      {
+        "id": 3,
+        "name": "Agricola X",
+        "customer_type_id": 2,
+        "tools": [
+          {
+            "id": 1,
+            "name": "Orden de Compra",
+            "deleted_at": null,
+            "pivot": {
+              "customer_id": 3,
+              "tool_id": 1
+            }
+          },
+          {
+            "id": 2,
+            "name": "Factura",
+            "deleted_at": null,
+            "pivot": {
+              "customer_id": 3,
+              "tool_id": 2
+            }
+          },
+          {
+            "id": 3,
+            "name": "Guía de Despacho",
+            "deleted_at": null,
+            "pivot": {
+              "customer_id": 3,
+              "tool_id": 3
+            }
+          },
+          {
+            "id": 4,
+            "name": "Nota de Crédito",
+            "deleted_at": null,
+            "pivot": {
+              "customer_id": 3,
+              "tool_id": 4
+            }
+          },
+          {
+            "id": 5,
+            "name": "Inventario",
+            "deleted_at": null,
+            "pivot": {
+              "customer_id": 3,
+              "tool_id": 5
+            }
+          },
+          {
+            "id": 6,
+            "name": "Envases Vacíos",
+            "deleted_at": null,
+            "pivot": {
+              "customer_id": 3,
+              "tool_id": 6
+            }
+          },
+          {
+            "id": 7,
+            "name": "Historial de Compra",
+            "deleted_at": null,
+            "pivot": {
+              "customer_id": 3,
+              "tool_id": 7
+            }
+          },
+          {
+            "id": 8,
+            "name": "Historial de Salida",
+            "deleted_at": null,
+            "pivot": {
+              "customer_id": 3,
+              "tool_id": 8
+            }
+          },
+          {
+            "id": 9,
+            "name": "Productos en Uso",
+            "deleted_at": null,
+            "pivot": {
+              "customer_id": 3,
+              "tool_id": 9
+            }
+          },
+          {
+            "id": 10,
+            "name": "Historial de Uso",
+            "deleted_at": null,
+            "pivot": {
+              "customer_id": 3,
+              "tool_id": 10
+            }
+          },
+          {
+            "id": 11,
+            "name": "Otros Movimientos",
+            "deleted_at": null,
+            "pivot": {
+              "customer_id": 3,
+              "tool_id": 11
+            }
+          },
+          {
+            "id": 14,
+            "name": "Consultar Producto",
+            "deleted_at": null,
+            "pivot": {
+              "customer_id": 3,
+              "tool_id": 14
+            }
+          },
+          {
+            "id": 15,
+            "name": "Orden de Aplicación",
+            "deleted_at": null,
+            "pivot": {
+              "customer_id": 3,
+              "tool_id": 15
+            }
+          },
+          {
+            "id": 18,
+            "name": "FIFO",
+            "deleted_at": null,
+            "pivot": {
+              "customer_id": 3,
+              "tool_id": 18
+            }
+          },
+          {
+            "id": 20,
+            "name": "Configuración",
+            "deleted_at": null,
+            "pivot": {
+              "customer_id": 3,
+              "tool_id": 20
+            }
+          },
+          {
+            "id": 25,
+            "name": "Reportes",
+            "deleted_at": null,
+            "pivot": {
+              "customer_id": 3,
+              "tool_id": 25
+            }
+          }
+        ],
+        "screens": [
+          {
+            "name": "Campo",
+            "screen_id": 38
+          },
+          {
+            "name": "Bodega",
+            "screen_id": 51
+          }
+        ],
+        "pivot": {
+          "balance_id": 2,
+          "customer_id": 3
+        }
+      }
+    ],
+    "users": [
+      {
+        "id": 17,
+        "simple_name": "",
+        "name": "",
+        "password": "",
+        "username": "",
+        "customer_id": 2,
+        "superuser": 1,
+        "is_user": 0,
+        "is_operator": 0,
+        "base": 0
+      },
+      {
+        "id": 18,
+        "simple_name": "",
+        "name": "",
+        "password": "",
+        "username": "",
+        "customer_id": 3,
+        "superuser": 0,
+        "is_user": 1,
+        "is_operator": 0,
+        "base": 0
+      }
+    ],
+    "inventory": [
+      {
+        "id": 2820,
+        "code": "2820",
+        "customer_id": 3,
+        "in_estate": 1,
+        "name": "Product 1",
+        "product_id": 3653,
+        "product_count": 0,
+        "product_customer_id": 1,
+        "unit_measurement": "L",
+        "container_content": "2496000.0000000000",
+        "expiration_date": null,
+        "current_content": "0.00000000000000",
+        "current_content_real": "0.000000000000000000",
+        "applications_history": 0,
+        "in_use": 0,
+        "application_type_id": "1",
+        "container_content_grams": "2496000.00000000000000000000",
+        "weight_max_grams": 11232000,
+        "weight_max_container_grams": 8736000,
+        "empty_container": 0,
+        "weight_min_container_grams": "0.0000000000000000",
+        "lot": "",
+        "only_return": 0,
+        "related_product": "1980"
+      },
+      {
+        "id": 72670,
+        "code": "37671",
+        "customer_id": 3,
+        "in_estate": 1,
+        "name": "UREA",
+        "product_id": 1983,
+        "product_count": 0,
+        "product_customer_id": 1,
+        "unit_measurement": "Kg",
+        "container_content": "346361000.0000000000",
+        "expiration_date": null,
+        "current_content": "335000.00000000000000",
+        "current_content_real": "335.000000000000000000",
+        "applications_history": 0,
+        "in_use": 0,
+        "application_type_id": "1",
+        "container_content_grams": "346361000.00000000000000000000",
+        "weight_max_grams": 346361350,
+        "weight_max_container_grams": 350,
+        "empty_container": 0,
+        "weight_min_container_grams": "304850.0000000000000000",
+        "lot": "",
+        "only_return": 0,
+        "related_product": "1984,1985,2687,11263"
+      },
+      {
+        "id": 75419,
+        "code": "37660",
+        "customer_id": 3,
+        "in_estate": 1,
+        "name": "LATEX AGRÍCOLA",
+        "product_id": 2026,
+        "product_count": 0,
+        "product_customer_id": 1,
+        "unit_measurement": "L",
+        "container_content": "5831144.0000000000",
+        "expiration_date": null,
+        "current_content": "117181.99999999990000",
+        "current_content_real": "117.181999999999900000",
+        "applications_history": 0,
+        "in_use": 0,
+        "application_type_id": "1",
+        "container_content_grams": "5831144.00000000000000000000",
+        "weight_max_grams": 26240148,
+        "weight_max_container_grams": 20409004,
+        "empty_container": 0,
+        "weight_min_container_grams": "106635.6199999999090000",
+        "lot": "",
+        "only_return": 0,
+        "related_product": "1524"
+      },
+      {
+        "id": 75421,
+        "code": "37661",
+        "customer_id": 3,
+        "in_estate": 1,
+        "name": "MURIATO DE POTASIO",
+        "product_id": 2027,
+        "product_count": 0,
+        "product_customer_id": 1,
+        "unit_measurement": "Kg",
+        "container_content": "10650000.0000000000",
+        "expiration_date": null,
+        "current_content": "2525000.00000000000000",
+        "current_content_real": "2525.000000000000000000",
+        "applications_history": 0,
+        "in_use": 0,
+        "application_type_id": "1",
+        "container_content_grams": "10650000.00000000000000000000",
+        "weight_max_grams": 10650350,
+        "weight_max_container_grams": 350,
+        "empty_container": 0,
+        "weight_min_container_grams": "2297750.0000000000000000",
+        "lot": "",
+        "only_return": 0,
+        "related_product": "1517"
+      },
+      {
+        "id": 75423,
+        "code": "37662",
+        "customer_id": 3,
+        "in_estate": 1,
+        "name": "SULFATO DE MAGNESIO",
+        "product_id": 2028,
+        "product_count": 0,
+        "product_customer_id": 1,
+        "unit_measurement": "Kg",
+        "container_content": "13025000.0000000000",
+        "expiration_date": null,
+        "current_content": "2696000.00000000000000",
+        "current_content_real": "2696.000000000000000000",
+        "applications_history": 0,
+        "in_use": 0,
+        "application_type_id": "1",
+        "container_content_grams": "13025000.00000000000000000000",
+        "weight_max_grams": 13025350,
+        "weight_max_container_grams": 350,
+        "empty_container": 0,
+        "weight_min_container_grams": "2453360.0000000000000000",
+        "lot": "",
+        "only_return": 0,
+        "related_product": "5221"
+      },
+      {
+        "id": 75425,
+        "code": "37663",
+        "customer_id": 3,
+        "in_estate": 1,
+        "name": "NITRATO DE POTASIO",
+        "product_id": 2029,
+        "product_count": 0,
+        "product_customer_id": 1,
+        "unit_measurement": "Kg",
+        "container_content": "54200000.0000000000",
+        "expiration_date": null,
+        "current_content": "310000.00000000000000",
+        "current_content_real": "310.000000000000000000",
+        "applications_history": 0,
+        "in_use": 0,
+        "application_type_id": "1",
+        "container_content_grams": "54200000.00000000000000000000",
+        "weight_max_grams": 54200350,
+        "weight_max_container_grams": 350,
+        "empty_container": 0,
+        "weight_min_container_grams": "282100.0000000000000000",
+        "lot": "",
+        "only_return": 0,
+        "related_product": "1521,2368,5493"
+      }
+    ],
+    "application_orders": [
+      {
+        "app_order_id": "7009",
+        "id": 7009,
+        "code": "60",
+        "observations": "",
+        "application_order_date": "2025-05-06 00:00:00",
+        "start_time": "07:30:00",
+        "end_time": "16:00:00",
+        "harvest_date": "",
+        "application_orders_state_id": "2",
+        "application_order_type_id": "1",
+        "business_id": 1,
+        "business_name": "EXPORTADORA ALCANTARA S.A.",
+        "estate_id": "2",
+        "estate_name": "Alcantara",
+        "application_orders_phenological_state_id": "536",
+        "application_orders_phenological_state_name": "CAIDA DE HOJAS",
+        "business_centers": [
+          3508
+        ],
+        "categories": [
+          46
+        ],
+        "species": [
+          89
+        ],
+        "varieties": [
+          80
+        ],
+        "quarters": [],
+        "operators": [
+          737
+        ],
+        "items": [
+          {
+            "application_order_detail_id": "12482",
+            "product_id": "14211",
+            "name": "AGROCOPPER SP",
+            "unit_measurement": "g",
+            "quantity": 8190,
+            "output": "0.00000000000000",
+            "used": "0.00000000000000"
+          }
+        ]
+      },
+      {
+        "app_order_id": "7269",
+        "id": 7269,
+        "code": "65",
+        "observations": "",
+        "application_order_date": "2025-05-22 00:00:00",
+        "start_time": "07:30:00",
+        "end_time": "15:30:00",
+        "harvest_date": "",
+        "application_orders_state_id": "2",
+        "application_order_type_id": "1",
+        "business_id": 1,
+        "business_name": "EXPORTADORA ALCANTARA S.A.",
+        "estate_id": "2",
+        "estate_name": "Alcantara",
+        "application_orders_phenological_state_id": "536",
+        "application_orders_phenological_state_name": "CAIDA DE HOJAS",
+        "business_centers": [
+          3511
+        ],
+        "categories": [
+          46
+        ],
+        "species": [
+          89
+        ],
+        "varieties": [
+          80
+        ],
+        "quarters": [],
+        "operators": [
+          737
+        ],
+        "items": [
+          {
+            "application_order_detail_id": "12975",
+            "product_id": "5613",
+            "name": "BACIFORTE SC",
+            "unit_measurement": "cc",
+            "quantity": 12765,
+            "output": "0.00000000000000",
+            "used": "0.00000000000000"
+          }
+        ]
+      }
+    ],
+    "estates_parents": [
+      {
+        "id": 118,
+        "name": "Alcantara",
+        "deleted_at": null
+      }
+    ],
+    "estates": [
+      {
+        "id": 2,
+        "name": "Alcantara",
+        "estate_parent_id": 118,
+        "in_balance": 1,
+        "quarters": [],
+        "base_categories": [
+          {
+            "id": 46,
+            "name": "Frutales",
+            "estate_id": 2,
+            "deleted_at": null
+          },
+          {
+            "id": 99,
+            "name": "Maquinarias",
+            "estate_id": 2,
+            "deleted_at": null
+          },
+          {
+            "id": 47,
+            "name": "Otros",
+            "estate_id": 2,
+            "deleted_at": null
+          },
+          {
+            "id": 445,
+            "name": "VENTAS",
+            "estate_id": 2,
+            "deleted_at": "2024-10-10T14:07:02.000000Z"
+          }
+        ],
+        "base_species": [
+          {
+            "id": 89,
+            "name": "Ciruelos",
+            "category_id": 46,
+            "estate_id": 2,
+            "deleted_at": null
+          },
+          {
+            "id": 485,
+            "name": "Cuadratura de Inventario",
+            "category_id": 47,
+            "estate_id": 2,
+            "deleted_at": null
+          },
+          {
+            "id": 90,
+            "name": "Mandarinos",
+            "category_id": 46,
+            "estate_id": 2,
+            "deleted_at": null
+          },
+          {
+            "id": 163,
+            "name": "Maquinaria agricola contratada",
+            "category_id": 99,
+            "estate_id": 2,
+            "deleted_at": null
+          },
+          {
+            "id": 162,
+            "name": "Maquinaria agricola propia",
+            "category_id": 99,
+            "estate_id": 2,
+            "deleted_at": null
+          },
+          {
+            "id": 91,
+            "name": "Naranjas",
+            "category_id": 46,
+            "estate_id": 2,
+            "deleted_at": null
+          },
+          {
+            "id": 88,
+            "name": "Paltos",
+            "category_id": 46,
+            "estate_id": 2,
+            "deleted_at": null
+          },
+          {
+            "id": 161,
+            "name": "Vehículos",
+            "category_id": 99,
+            "estate_id": 2,
+            "deleted_at": null
+          },
+          {
+            "id": 491,
+            "name": "Ventas",
+            "category_id": 47,
+            "estate_id": 2,
+            "deleted_at": null
+          }
+        ],
+        "base_varieties": [
+          {
+            "id": 94,
+            "name": "Camioneta",
+            "specie_id": 161,
+            "estate_id": 2,
+            "deleted_at": null
+          },
+          {
+            "id": 82,
+            "name": "Cara Cara",
+            "specie_id": 91,
+            "estate_id": 2,
+            "deleted_at": null
+          },
+          {
+            "id": 80,
+            "name": "D'Agen",
+            "specie_id": 89,
+            "estate_id": 2,
+            "deleted_at": null
+          },
+          {
+            "id": 79,
+            "name": "Edranol",
+            "specie_id": 88,
+            "estate_id": 2,
+            "deleted_at": "2022-11-14T15:05:44.000000Z"
+          },
+          {
+            "id": 78,
+            "name": "Hass",
+            "specie_id": 88,
+            "estate_id": 2,
+            "deleted_at": null
+          },
+          {
+            "id": 93,
+            "name": "Moto",
+            "specie_id": 161,
+            "estate_id": 2,
+            "deleted_at": null
+          },
+          {
+            "id": 315,
+            "name": "Productos",
+            "specie_id": 485,
+            "estate_id": 2,
+            "deleted_at": null
+          },
+          {
+            "id": 321,
+            "name": "Productos",
+            "specie_id": 491,
+            "estate_id": 2,
+            "deleted_at": null
+          },
+          {
+            "id": 81,
+            "name": "W Murcott",
+            "specie_id": 90,
+            "estate_id": 2,
+            "deleted_at": null
+          }
+        ],
+        "base_quarters": [
+          {
+            "id": 10,
+            "name": "CIRUELOS ADULTOS",
+            "deleted_at": "2022-11-10T14:25:45.000000Z",
+            "base_quarter": 0,
+            "variety_id": 80,
+            "specie_id": 89,
+            "estate_id": 2
+          },
+          {
+            "id": 3,
+            "name": "CIRUELOS NUEVOS",
+            "deleted_at": "2022-11-10T14:25:46.000000Z",
+            "base_quarter": 0,
+            "variety_id": 80,
+            "specie_id": 89,
+            "estate_id": 2
+          },
+          {
+            "id": 12,
+            "name": "MANDARINOS",
+            "deleted_at": "2022-11-10T14:25:52.000000Z",
+            "base_quarter": 0,
+            "variety_id": 81,
+            "specie_id": 90,
+            "estate_id": 2
+          }
+        ],
+        "base_business_center": [
+          {
+            "id": 716,
+            "name": "Agroinventario",
+            "base_business_center": 1,
+            "estate_id": 3,
+            "category_id": null,
+            "specie_id": null,
+            "variety_id": null,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 1629,
+            "name": "Camioneta Maxus T90",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 99,
+            "specie_id": 161,
+            "variety_id": 94,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 1320,
+            "name": "Cara Cara",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 46,
+            "specie_id": 91,
+            "variety_id": 82,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 3515,
+            "name": "CARA CARA PANAMA",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 46,
+            "specie_id": 91,
+            "variety_id": 82,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 3516,
+            "name": "CARA CARA VIVERO",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 46,
+            "specie_id": 91,
+            "variety_id": 82,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 1321,
+            "name": "Ciruelos Adultos",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 46,
+            "specie_id": 89,
+            "variety_id": 80,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 1322,
+            "name": "Ciruelos nuevos",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 46,
+            "specie_id": 89,
+            "variety_id": 80,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 3250,
+            "name": "CUADRATURA DE INVENTARIO",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 47,
+            "specie_id": 485,
+            "variety_id": 315,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 3511,
+            "name": "CUARTEL A1-B1",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 46,
+            "specie_id": 89,
+            "variety_id": 80,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 3509,
+            "name": "CUARTEL A2-A3",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 46,
+            "specie_id": 89,
+            "variety_id": 80,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 3510,
+            "name": "CUARTEL B2-A1",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 46,
+            "specie_id": 89,
+            "variety_id": 80,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 3507,
+            "name": "CUARTEL C1",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 46,
+            "specie_id": 89,
+            "variety_id": 80,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 3506,
+            "name": "CUARTEL D2-C2",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 46,
+            "specie_id": 89,
+            "variety_id": 80,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 3508,
+            "name": "CUARTEL E2-C3",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 46,
+            "specie_id": 89,
+            "variety_id": 80,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 1323,
+            "name": "Dada de baja por vencimiento",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 47,
+            "specie_id": null,
+            "variety_id": null,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 1324,
+            "name": "Dev. a proveedor",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 47,
+            "specie_id": null,
+            "variety_id": null,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 3512,
+            "name": "EQUIPO 1 MANDARINO",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 46,
+            "specie_id": 90,
+            "variety_id": 81,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 3513,
+            "name": "EQUIPO 2 MANDARINO",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 46,
+            "specie_id": 90,
+            "variety_id": 81,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 3514,
+            "name": "EQUIPO 3 MANDARINO",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 46,
+            "specie_id": 90,
+            "variety_id": 81,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 1325,
+            "name": "General campo",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 47,
+            "specie_id": null,
+            "variety_id": null,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 1326,
+            "name": "Mandarinos",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 46,
+            "specie_id": 90,
+            "variety_id": 81,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 1328,
+            "name": "Paltos ",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 46,
+            "specie_id": 88,
+            "variety_id": 78,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 3285,
+            "name": "Ventas",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 47,
+            "specie_id": 491,
+            "variety_id": 321,
+            "quarter_id": null,
+            "deleted_at": null
+          },
+          {
+            "id": 1329,
+            "name": "Vivero",
+            "base_business_center": 0,
+            "estate_id": 2,
+            "category_id": 47,
+            "specie_id": null,
+            "variety_id": null,
+            "quarter_id": null,
+            "deleted_at": null
+          }
+        ],
+        "base_operators": [
+          {
+            "id": 214,
+            "name": "Adonis Castillo",
+            "base": 0,
+            "deleted_at": "2022-11-11T16:07:07.000000Z",
+            "estate_id": 2,
+            "category_id": null
+          },
+          {
+            "id": 218,
+            "name": "Agroinventario",
+            "base": 1,
+            "deleted_at": null,
+            "estate_id": 112,
+            "category_id": null
+          },
+          {
+            "id": 1,
+            "name": "Carlos Aguero",
+            "base": 0,
+            "deleted_at": "2022-11-11T16:07:13.000000Z",
+            "estate_id": 2,
+            "category_id": null
+          },
+          {
+            "id": 277,
+            "name": "Colayson Pierre",
+            "base": 0,
+            "deleted_at": null,
+            "estate_id": 2,
+            "category_id": null
+          },
+          {
+            "id": 301,
+            "name": "consumo maquinaria",
+            "base": 0,
+            "deleted_at": null,
+            "estate_id": 2,
+            "category_id": null
+          },
+          {
+            "id": 691,
+            "name": "Daniel Delgado",
+            "base": 0,
+            "deleted_at": null,
+            "estate_id": 2,
+            "category_id": "46"
+          },
+          {
+            "id": 3,
+            "name": "GENERAL CAMPO",
+            "base": 0,
+            "deleted_at": null,
+            "estate_id": 2,
+            "category_id": null
+          },
+          {
+            "id": 171,
+            "name": "Ignacio Silva",
+            "base": 0,
+            "deleted_at": "2024-09-27T13:05:57.000000Z",
+            "estate_id": 2,
+            "category_id": null
+          },
+          {
+            "id": 692,
+            "name": "Joaquin Ruiz",
+            "base": 0,
+            "deleted_at": null,
+            "estate_id": 2,
+            "category_id": "46"
+          },
+          {
+            "id": 224,
+            "name": "Johanna Montes",
+            "base": 0,
+            "deleted_at": null,
+            "estate_id": 2,
+            "category_id": null
+          },
+          {
+            "id": 276,
+            "name": "José Miguel Cespedes",
+            "base": 0,
+            "deleted_at": "2024-09-27T13:04:33.000000Z",
+            "estate_id": 2,
+            "category_id": null
+          },
+          {
+            "id": 60,
+            "name": "Lirico Valderrama",
+            "base": 0,
+            "deleted_at": null,
+            "estate_id": 2,
+            "category_id": null
+          },
+          {
+            "id": 2,
+            "name": "Sergio Díaz",
+            "base": 0,
+            "deleted_at": "2022-11-10T14:30:46.000000Z",
+            "estate_id": 2,
+            "category_id": null
+          },
+          {
+            "id": 275,
+            "name": "Sergio Diaz",
+            "base": 0,
+            "deleted_at": "2024-09-27T13:04:43.000000Z",
+            "estate_id": 2,
+            "category_id": null
+          }
+        ],
+        "base_hauliers": [],
+        "base_warehouses": []
+      }
+    ],
+    "categories": [
+      {
+        "id": 46,
+        "name": "Frutales",
+        "estate_id": 2
+      },
+      {
+        "id": 99,
+        "name": "Maquinarias",
+        "estate_id": 2
+      },
+      {
+        "id": 47,
+        "name": "Otros",
+        "estate_id": 2
+      }
+    ],
+    "delete_users": [],
+    "delete_inventories": [
+      {
+        "id": 2820,
+        "date_sync": "2025-07-08 18:33:45",
+        "date_delete": "2025-07-09 12:00:26"
+      },
+      {
+        "id": 75429,
+        "date_sync": "2025-07-08 18:33:45",
+        "date_delete": "2025-07-09 12:00:33"
+      },
+      {
+        "id": 75441,
+        "date_sync": "2025-07-08 18:33:45",
+        "date_delete": "2025-07-09 12:00:34"
+      },
+      {
+        "id": 75443,
+        "date_sync": "2025-07-08 18:33:45",
+        "date_delete": "2025-07-09 12:00:34"
+      },
+      {
+        "id": 166169,
+        "date_sync": "2025-07-08 18:33:45",
+        "date_delete": "2025-07-09 12:00:26"
+      },
+      {
+        "id": 304047,
+        "date_sync": "2025-07-08 18:33:45",
+        "date_delete": "2025-07-09 12:00:26"
+      },
+      {
+        "id": 394288,
+        "date_sync": "2025-07-08 18:33:45",
+        "date_delete": "2025-07-09 12:00:26"
+      },
+      {
+        "id": 405391,
+        "date_sync": "2025-07-08 18:33:45",
+        "date_delete": "2025-07-09 12:00:32"
+      }
+    ],
+    "delete_application_orders": [],
+    "delete_estates": [],
+    "delete_categories": [],
+    "types": [
+      {
+        "id": 2,
+        "name": "Traspaso"
+      },
+      {
+        "id": 1,
+        "name": "Aplicación"
+      }
+    ],
+    "versions": [
+      {
+        "id": 49,
+        "version": "1.4.0",
+        "stable": 1,
+        "git_restoration_point_app": "4",
+        "git_restoration_point_driver": "4",
+        "active": 1,
+        "created_at": "2025-03-05 00:02:31",
+        "updated_at": "2025-03-05 00:02:31",
+        "deleted_at": null,
+        "version_id": 49,
+        "customer_id": 3
+      }
+    ]
+  }
+}
