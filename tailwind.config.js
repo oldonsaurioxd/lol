@@ -4,6 +4,11 @@ module.exports = {
     "./app/**/*.{js,jsx,ts,tsx}",
     "./app/components/**/*.{js,jsx,ts,tsx}",
     "./app/screens/**/*.{js,jsx,ts,tsx}",
+    "./app/services/**/*.{js,jsx,ts,tsx}",
+    "./app/auth/**/*.{js,jsx,ts,tsx}",
+    "./app/sacar-producto/**/*.{js,jsx,ts,tsx}",
+    "./app/consultar/**/*.{js,jsx,ts,tsx}",
+    
   ],
   presets: [require("nativewind/preset")],
   theme: {

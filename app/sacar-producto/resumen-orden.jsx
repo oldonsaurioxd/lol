@@ -21,7 +21,7 @@ import {
   Crown
 } from 'lucide-react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
-import ConfirmationModal from './components/ConfirmationModal';
+import ConfirmationModal from '../components/ConfirmationModal';
 
 export default function ResumenOrden() {
   const router = useRouter();
@@ -182,7 +182,7 @@ export default function ResumenOrden() {
                       </View>
                       
                       {/* Operator */}
-                      <View className="flex-1 max-w-[15%] items-center">
+                      <View className="flex-1 max-w-[15%] items-center  ">
                         <View 
                           className="w-10 h-10 rounded-xl items-center justify-center mb-1"
                           style={{ backgroundColor: operatorConfig.bgColor }}

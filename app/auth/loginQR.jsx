@@ -69,7 +69,7 @@ export default function LoginQR() {
           {/* Logo Image */}
           <View className="items-center mb-10">
             <Image 
-              source={require('../assets/ailow.png')}
+              source={require('../../assets/ailow.png')}
               className="w-48 h-24"
               resizeMode="contain"
             />

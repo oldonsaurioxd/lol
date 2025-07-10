@@ -9,8 +9,8 @@ import {
 } from 'react-native';
 import { ArrowLeft, Package, Scan } from 'lucide-react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
-import WeightModal from './components/WeightModal';
-import ConfirmationModal from './components/ConfirmationModal';
+import WeightModal from '../components/WeightModal';
+import ConfirmationModal from '../components/ConfirmationModal';
 
 export default function EscanearProductos() {
   const router = useRouter();
@@ -83,7 +83,7 @@ export default function EscanearProductos() {
     } else {
       // Navigate to summary page
       router.push({
-        pathname: '/resumen-orden',
+        pathname: '/sacar-producto/resumen-orden',
         params: { 
           orderId,
           orderName,
@@ -98,7 +98,7 @@ export default function EscanearProductos() {
     if (confirmationType === 'incomplete') {
       // Navigate to summary even if incomplete
       router.push({
-        pathname: '/resumen-orden',
+        pathname: '/sacar-producto/resumen-orden',
         params: { 
           orderId,
           orderName,

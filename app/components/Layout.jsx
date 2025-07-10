@@ -7,7 +7,6 @@ const Layout = ({ children, showLogo = true }) => {
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle="dark-content" backgroundColor="#4CAF50" />
       <View style={styles.container}>
-        {/*{showLogo && <Logo />}*/}
         <View style={styles.content}>
           {children}
         </View>
@@ -19,18 +18,18 @@ const Layout = ({ children, showLogo = true }) => {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#4CAF50', // Background for the entire app
+    backgroundColor: '#4CAF50', 
   },
   container: {
     flex: 1,
     paddingHorizontal: 20,
-    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0, // Handle Android status bar
+    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0, 
   },
   content: {
     flex: 1,
-    justifyContent: 'center', // Center content vertically by default
-    alignItems: 'center', // Center content horizontally by default
-    backgroundColor: '#4CAF50', // White background for the content area
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#4CAF50',
   },
 });
 

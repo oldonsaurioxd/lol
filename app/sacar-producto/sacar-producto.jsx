@@ -9,34 +9,33 @@ import {
 } from 'react-native';
 import { Monitor, Power, Search, ArrowLeft, ClipboardList, Package } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
+import { fetchActiveOrders, syncData } from '../services/api';
 
 export default function SacarProducto() {
   const router = useRouter();
   const [activeOrders, setActiveOrders] = useState(0);
   const [loading, setLoading] = useState(true);
 
-  // Mock function to get active orders from database
-  const getActiveOrders = async () => {
-    // Simulate API call delay
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    // Return random number between 1 and 15
-    return Math.floor(Math.random() * 15) + 1;
-  };
-
   useEffect(() => {
-    const fetchActiveOrders = async () => {
+    const loadOrders = async () => { // Renamed fetchActiveOrders to loadOrders for clarity
+      setLoading(true);
       try {
-        const orders = await getActiveOrders();
-        setActiveOrders(orders);
+        const response = await fetchActiveOrders(); // Call your API function
+        if (response.status === 200) {
+          setActiveOrders(response.data.activeOrders);
+        } else {
+          console.error('Error fetching active orders from API:', response.message);
+          setActiveOrders(0); // Set to 0 or handle error display
+        }
       } catch (error) {
-        console.error('Error fetching active orders:', error);
-        setActiveOrders(0);
+        console.error('Network error fetching active orders:', error);
+        setActiveOrders(0); // Set to 0 on network error
       } finally {
         setLoading(false);
       }
     };
-
-    fetchActiveOrders();
+  
+    loadOrders(); // Call the async function
   }, []);
 
   const handleGoBack = () => {
@@ -52,11 +51,11 @@ export default function SacarProducto() {
   };
 
   const handleConsultProduct = () => {
-    router.push('/consultar-producto'); // Navigate to consult product screen
+    router.push('/consultar/consultar-producto'); // Navigate to consult product screen
   };
 
   const handleTrabajarOrden = () => {
-    router.push('/trabajar-orden');
+    router.push('/sacar-producto/trabajar-orden');
   };
 
   const handleSacarProductoDirecto = () => {
@@ -94,7 +93,7 @@ export default function SacarProducto() {
           {/* Logo Image */}
           <View className="items-center mb-6">
             <Image 
-              source={require('../assets/ailow.png')}
+              source={require('../../assets/ailow.png')}
               className="max-w-[260px]"
               resizeMode="contain"
             />

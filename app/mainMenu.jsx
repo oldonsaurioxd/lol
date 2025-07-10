@@ -23,15 +23,15 @@ export default function MainMenu() {
   };
 
   const handleConsultProduct = () => {
-    router.push('/consultar-producto'); // Navigate to consult product screen
+    router.push('/consultar/consultar-producto'); // Navigate to consult product screen
   };
 
   const handleSignOut = () => {
-    router.push('/login'); // Navigate to login screen
+    router.push('/'); // Navigate to login screen
   };
 
   const handleSacarProducto = () => {
-    router.push('/sacar-producto');
+    router.push('/sacar-producto/sacar-producto');
   };
 
   const handleDevolverProducto = () => {
