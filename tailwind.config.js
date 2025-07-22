@@ -2,12 +2,16 @@
 module.exports = {
   content: [
     "./app/**/*.{js,jsx,ts,tsx}",
-    "./app/components/**/*.{js,jsx,ts,tsx}",
-    "./app/screens/**/*.{js,jsx,ts,tsx}",
-    "./app/services/**/*.{js,jsx,ts,tsx}",
-    "./app/auth/**/*.{js,jsx,ts,tsx}",
-    "./app/sacar-producto/**/*.{js,jsx,ts,tsx}",
-    "./app/consultar/**/*.{js,jsx,ts,tsx}",
+    "./components/**/*.{js,jsx,ts,tsx}",
+    "./layout/**/*.{js,jsx,ts,tsx}",
+    "./presentation/**/*.{js,jsx,ts,tsx}",
+    "./screens/**/*.{js,jsx,ts,tsx}",
+    "./hooks/**/*.{js,jsx,ts,tsx}",
+    "./constants/**/*.{js,jsx,ts,tsx}",
+    "./assets/**/*.{js,jsx,ts,tsx}",
+    "./styles/**/*.{js,jsx,ts,tsx}",
+    "./utils/**/*.{js,jsx,ts,tsx}",
+    "./navigation/**/*.{js,jsx,ts,tsx}",
     
   ],
   presets: [require("nativewind/preset")],

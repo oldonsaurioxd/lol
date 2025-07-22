@@ -1,12 +1,16 @@
-import React from 'react';
-import { Stack } from 'expo-router';
-import '../global.css'; 
+import { Slot } from "expo-router";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useState } from "react";
+import '../global.css'; // Import global styles
 
-const RootLayout = () => {
+export default function RootLayout() {
+  // Only create one QueryClient instance
+  const [queryClient] = useState(() => new QueryClient());
+
+
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-    </Stack>
+    <QueryClientProvider client={queryClient}>
+      <Slot />
+    </QueryClientProvider>
   );
-};
-
-export default RootLayout;
+}

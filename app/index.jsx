@@ -1,9 +1,22 @@
-import React from 'react';
-import { Redirect } from 'expo-router';
-import '../global.css';
+import { useRouter } from "expo-router";
+import { useEffect } from "react";
+import { routes } from "../constants/routes.jsx";
+import { View, Text } from 'react-native';
 
-const AppEntry = () => {
-  return <Redirect href="/auth/login" />;
-};
+export default function Index() {
+  const router = useRouter();
 
-export default AppEntry;
+  useEffect(() => {
+    // redirect to login when the app starts
+    const timer = setTimeout(() => {
+      router.replace(routes.LOGIN);
+    }, 1000); // Redirect after 1 second
+
+  }, []);
+
+  return (
+    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      <Text>Loading...</Text>
+    </View>
+  );
+}
