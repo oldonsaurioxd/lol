@@ -2,7 +2,6 @@ import { TouchableOpacity, Text, View } from "react-native"
 import { ClipboardList, Package } from "lucide-react-native"
 
 export const OrderListItem = ({ order, onPress }) => {
-  // Get first 3 products for preview
   const previewProducts = order.products.slice(0, 3)
   const remainingCount = Math.max(0, order.products.length - 3)
 

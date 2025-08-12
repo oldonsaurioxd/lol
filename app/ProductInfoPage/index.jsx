@@ -89,7 +89,7 @@ export default function ProductInfoPage() {
           </View>
         </View>
 
-        {/* Container Information (only if scanned) */}
+        {/* Container Information*/}
         {isScanned && containerInfo && (
           <View className="p-6 bg-blue-50 border-b border-blue-200">
             <View className="flex-row items-center mb-3">

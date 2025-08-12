@@ -7,10 +7,9 @@ export default function Index() {
   const router = useRouter();
 
   useEffect(() => {
-    // redirect to login when the app starts
     const timer = setTimeout(() => {
       router.replace(routes.LOGIN);
-    }, 1000); // Redirect after 1 second
+    }, 1000);
 
   }, []);
 

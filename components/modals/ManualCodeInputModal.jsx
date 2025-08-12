@@ -22,7 +22,6 @@ export const ManualCodeInputModal = ({ visible, onClose, onSearch, loading }) =>
         handleSearch()
       }
     } else if (code.length < 10) {
-      // Limit to 10 digits for product ID
       setCode(code + value)
     }
   }

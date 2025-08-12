@@ -11,7 +11,7 @@ import { PageTitle } from "../../components/headers/PageTitle"
 export default function TrabajarOrdenPage() {
   const router = useRouter()
 
-  // Enhanced mock orders data with product details
+  //
   const orders = [
     {
       id: "ORD-001",
@@ -72,7 +72,6 @@ export default function TrabajarOrdenPage() {
 
   return (
     <SecondaryLayout>
-      {/* Header with back button and title inside white box */}
       <View className="p-6 border-b border-gray-200">
         <View className="flex-row items-center mb-4">
           <TouchableOpacity onPress={handleGoBack} className="flex-row items-center">

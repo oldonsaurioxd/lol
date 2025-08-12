@@ -18,7 +18,6 @@ export default function ResumenOrdenPage() {
   const { clearOrderProgress } = useOrderProgressStore()
 
   useEffect(() => {
-    // Parse the products data and add warehouse/operator info
     let products = []
     try {
       products = productsData ? JSON.parse(productsData) : []
@@ -26,12 +25,11 @@ export default function ResumenOrdenPage() {
       console.error("Error parsing products data:", error)
     }
 
-    // Mock warehouse and operator assignments for each product
     const mockWarehouses = ["Bodega AQ", "Bodega Norte", "Bodega Sur", "Bodega Central"]
     const mockOperators = ["Juan Pérez", "María García", "Carlos López", "Ana Martínez"]
 
     const summaryWithDetails = products
-      .filter((product) => product.current > 0) // Only show products that were actually scanned
+      .filter((product) => product.current > 0)
       .map((product, index) => ({
         id: product.id,
         name: product.name,
@@ -45,13 +43,11 @@ export default function ResumenOrdenPage() {
   }, [productsData])
 
   const handleGoBack = () => {
-    // Going back to escanear productos - maintain progress
     router.back()
   }
 
   const handleSend = () => {
     console.log("Sending summary data:", summaryData)
-    // Clear progress after successful send
     clearOrderProgress(orderId)
     router.push(routes.MAIN_MENU)
   }

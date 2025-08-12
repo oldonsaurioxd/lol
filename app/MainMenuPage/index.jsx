@@ -39,7 +39,6 @@ export default function MainMenuPage() {
       {/* Title with Logo */}
       <PageTitleWithLogo title="MENÚ PRINCIPAL" />
 
-      {/* Content centered with equal-sized bento boxes */}
       <View className="flex-1 items-center justify-center p-8">
         <View className="w-full max-w-6xl">
           <View className="flex-row justify-center space-x-8">

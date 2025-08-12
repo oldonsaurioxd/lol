@@ -2,7 +2,6 @@ import { View, Text } from "react-native"
 import { Warehouse, Building2, Home, Factory, User, UserCheck, Users, Crown } from "lucide-react-native"
 
 export const SummaryListItem = ({ item }) => {
-  // Warehouse configurations with distinct icons
   const warehouseConfig = {
     "Bodega AQ": { icon: Warehouse, color: "#3b82f6", bgColor: "#dbeafe" },
     "Bodega Norte": { icon: Building2, color: "#10b981", bgColor: "#d1fae5" },
@@ -10,7 +9,6 @@ export const SummaryListItem = ({ item }) => {
     "Bodega Central": { icon: Factory, color: "#8b5cf6", bgColor: "#ede9fe" },
   }
 
-  // Operator configurations with distinct icons
   const operatorConfig = {
     "Juan Pérez": { icon: User, color: "#ef4444", bgColor: "#fee2e2" },
     "María García": { icon: UserCheck, color: "#06b6d4", bgColor: "#cffafe" },

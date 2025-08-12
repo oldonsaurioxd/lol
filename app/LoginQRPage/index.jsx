@@ -15,10 +15,8 @@ export default function LoginQRPage() {
 
   const handleStartScan = () => {
     setIsScanning(true)
-    // Simulate QR scanning
     setTimeout(() => {
       setIsScanning(false)
-      // Navigate to main menu after successful scan
       router.push(routes.MAIN_MENU)
     }, 2000)
   }
@@ -28,7 +26,6 @@ export default function LoginQRPage() {
   }
 
   const handleLogout = () => {
-    // Handle device shutdown
     console.log("Shutting down device...")
   }
 

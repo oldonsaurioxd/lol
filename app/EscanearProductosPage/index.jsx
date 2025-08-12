@@ -78,7 +78,7 @@ export default function EscanearProductosPage() {
   ]
 
   useEffect(() => {
-    // Try to load existing progress for this order
+    // load existing progress for this order (coming from resumen)
     const existingProgress = getOrderProgress(orderId)
     if (existingProgress && existingProgress.products) {
       setProducts(existingProgress.products)
@@ -120,7 +120,7 @@ export default function EscanearProductosPage() {
   const handleConfirmAction = () => {
     setShowConfirmation(false)
     if (confirmationType === "incomplete") {
-      // Go to resumen even if incomplete - maintain progress
+      // Go to resumen
       router.push({
         pathname: routes.RESUMEN_ORDEN,
         params: {
@@ -130,7 +130,7 @@ export default function EscanearProductosPage() {
         },
       })
     } else {
-      // Going back to orders list - clear progress and navigate
+      // Going back to orders ->> clear progress
       clearOrderProgress(orderId)
       router.back()
     }
@@ -204,7 +204,7 @@ export default function EscanearProductosPage() {
         ))}
       </ScrollView>
 
-      {/* Scanning Button */}
+      {/* Scanning Button*/}
       <View className="p-6 border-t border-gray-200">
         <PrimaryButton
           title={

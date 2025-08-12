@@ -17,7 +17,7 @@ export const MainLayout = ({
     <SafeAreaView className="flex-1 bg-green-500" style={{ padding: 8 }}>
       <StatusBar barStyle="light-content" backgroundColor="#22c55e" />
 
-      {/* Green border area with buttons */}
+
       <View className="flex-1">
         {/* Top buttons */}
         <View className="flex-row justify-between items-center p-4">
@@ -31,7 +31,7 @@ export const MainLayout = ({
             )}
           </View>
 
-          {/* Top Right - Sync or Logout button (mutually exclusive) */}
+          {/* Top Right - Sync or Logout button ( exclusive) */}
           <View className="w-40 items-end">
             {showSyncButton && (
               <TouchableOpacity onPress={onSyncPress} className="flex-row items-center">
@@ -48,7 +48,7 @@ export const MainLayout = ({
           </View>
         </View>
 
-        {/* White content box with shadow */}
+        {/* Main content area */}
         <View className="flex-1 bg-white rounded-2xl shadow-lg mx-2 mb-2">
           {/* Title section */}
           {(title || subtitle) && (

@@ -93,9 +93,9 @@ export default function ConsultarProductoPage() {
     )
   }
 
-  // Developer button to simulate scan (remove in production)
+  //simulate scan
   const handleDeveloperScan = () => {
-    const mockCodes = ["1", "2", "3"] // Numeric IDs
+    const mockCodes = ["1", "2", "3"]
     const mockContainers = ["CNT-001", "CNT-002", "CNT-003"]
 
     const randomCode = mockCodes[Math.floor(Math.random() * mockCodes.length)]
@@ -114,7 +114,7 @@ export default function ConsultarProductoPage() {
             <Text className="text-green-500 font-bold text-lg ml-3">VOLVER</Text>
           </TouchableOpacity>
 
-          {/* Small developer button in header */}
+          {/* developer button in header */}
           <DeveloperButton title="DEV SCAN" onPress={handleDeveloperScan} disabled={!isListening} />
         </View>
         <PageTitle title="CONSULTAR PRODUCTO" subtitle="Escanea el código del producto" />

@@ -45,7 +45,6 @@ export default function LoginPage() {
   }
 
   const handleLogout = () => {
-    // Handle device shutdown
     console.log("Shutting down device...")
   }
 

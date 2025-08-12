@@ -18,10 +18,10 @@ export const Logo = ({ size = "medium", source=1 }) => {
     return <Image source='../assets/assets/ailow.png' style={getSizeStyles()} resizeMode="contain" />
   }
 
-  // Fallback placeholder
+
   return (
     <View className="bg-green-100 rounded-2xl items-center justify-center" style={getSizeStyles()}>
-      {/* Placeholder for logo */}
+      {/* Placeholder*/}
     </View>
   )
 }

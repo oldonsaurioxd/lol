@@ -4,7 +4,6 @@ import { formatNumber } from "../../utils/formatNumber"
 import { formatDate } from "../../utils/formatDate"
 
 export const WarehouseStockCard = ({ warehouse }) => {
-  // Warehouse configurations with distinct icons
   const warehouseConfig = {
     "Bodega AQ": { icon: Warehouse, color: "#3b82f6", bgColor: "#dbeafe" },
     "Bodega Norte": { icon: Building2, color: "#10b981", bgColor: "#d1fae5" },
