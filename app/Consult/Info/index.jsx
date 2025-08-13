@@ -4,13 +4,13 @@ import { useEffect } from "react"
 import { View, Text, ScrollView, TouchableOpacity, Dimensions } from "react-native"
 import { ArrowLeft, Package, MapPin, Scan } from "lucide-react-native"
 import { useRouter, useLocalSearchParams } from "expo-router"
-import { SecondaryLayout } from "../../components/layout/SecondaryLayout"
-import { WarehouseStockCard } from "../../components/cards/WarehouseStockCard"
-import { useProductSearchStore } from "../../presentation/products/context/useProductSearchStore"
-import { useProductCodeMutation } from "../../presentation/products/useProductSearchQueries"
-import { formatNumber } from "../../utils/formatNumber"
+import { SecondaryLayout } from "../../../components/layout/SecondaryLayout"
+import { WarehouseStockCard } from "../../../components/cards/WarehouseStockCard"
+import { useProductSearchStore } from "../../../presentation/products/context/useProductSearchStore"
+import { useProductCodeMutation } from "../../../presentation/products/useProductSearchQueries"
+import { formatNumber } from "../../../utils/formatNumber"
 
-export default function ProductInfoPage() {
+export default function ConsultInfoPage() {
   const router = useRouter()
   const { productCode, containerId, scanned } = useLocalSearchParams()
 

@@ -4,14 +4,14 @@ import { useState, useEffect } from "react"
 import { View, Text, ScrollView, TouchableOpacity, Dimensions } from "react-native"
 import { Send, ArrowLeft } from "lucide-react-native"
 import { useRouter, useLocalSearchParams } from "expo-router"
-import { SecondaryLayout } from "../../components/layout/SecondaryLayout"
-import { PageTitle } from "../../components/headers/PageTitle"
-import { SummaryListItem } from "../../components/list-items/SummaryListItem"
-import { PrimaryButton } from "../../components/PrimaryButton"
-import { useOrderProgressStore } from "../../presentation/inventory/context/useOrderProgressStore"
-import { routes } from "../../constants/routes"
+import { SecondaryLayout } from "../../../components/layout/SecondaryLayout"
+import { PageTitle } from "../../../components/headers/PageTitle"
+import { SummaryListItem } from "../../../components/list-items/SummaryListItem"
+import { PrimaryButton } from "../../../components/PrimaryButton"
+import { useOrderProgressStore } from "../../../presentation/inventory/context/useOrderProgressStore"
+import { routes } from "../../../constants/routes"
 
-export default function ResumenOrdenPage() {
+export default function TakeOutSummaryPage() {
   const router = useRouter()
   const { orderId, orderName, productsData } = useLocalSearchParams()
   const [summaryData, setSummaryData] = useState([])

@@ -5,11 +5,19 @@ export const useAuthStore = create((set) => ({
   isAuthenticated: false,
   selectedUser: null,
   password: "",
+  authToken: null,
 
   // Actions
   setUser: (user) => set({ user, isAuthenticated: true }),
   setSelectedUser: (selectedUser) => set({ selectedUser }),
   setPassword: (password) => set({ password }),
-  logout: () => set({ user: null, isAuthenticated: false, selectedUser: null, password: "" }),
+  setAuthToken: (token) => set({ authToken: token }),
+  logout: () => set({ 
+    user: null, 
+    isAuthenticated: false, 
+    selectedUser: null, 
+    password: "",
+    authToken: null 
+  }),
   clearPassword: () => set({ password: "" }),
 }))

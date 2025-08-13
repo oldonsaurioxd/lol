@@ -1,20 +1,20 @@
 "use client"
-//TODO: Refactor to functional component with hooks
+
 import { useState, useEffect } from "react"
 import { View, Text, ScrollView, TouchableOpacity, Modal, Dimensions } from "react-native"
 import { Scan, CheckCircle, Package, ArrowLeft } from "lucide-react-native"
 import { useRouter, useLocalSearchParams } from "expo-router"
-import { SecondaryLayout } from "../../components/layout/SecondaryLayout"
-import { ProductListItem } from "../../components/list-items/ProductListItem"
-import { PrimaryButton } from "../../components/PrimaryButton"
-import { ConfirmationModal } from "../../components/modals/ConfirmationModal"
-import { useInventoryStore } from "../../presentation/inventory/context/useInventoryStore"
-import { useOrderProgressStore } from "../../presentation/inventory/context/useOrderProgressStore"
-import { useScanProductMutation } from "../../presentation/inventory/useInventoryQueries"
-import { routes } from "../../constants/routes"
-import { PageTitle } from "../../components/headers/PageTitle"
+import { SecondaryLayout } from "../../../components/layout/SecondaryLayout"
+import { ProductListItem } from "../../../components/list-items/ProductListItem"
+import { PrimaryButton } from "../../../components/PrimaryButton"
+import { ConfirmationModal } from "../../../components/modals/ConfirmationModal"
+import { useInventoryStore } from "../../../presentation/inventory/context/useInventoryStore"
+import { useOrderProgressStore } from "../../../presentation/inventory/context/useOrderProgressStore"
+import { useScanProductMutation } from "../../../presentation/inventory/useInventoryQueries"
+import { routes } from "../../../constants/routes"
+import { PageTitle } from "../../../components/headers/PageTitle"
 
-export default function EscanearProductosPage() {
+export default function ProcessOrderPage() {
   const router = useRouter()
   const { orderId, orderName } = useLocalSearchParams()
   const [showConfirmation, setShowConfirmation] = useState(false)
@@ -143,7 +143,7 @@ export default function EscanearProductosPage() {
       setShowConfirmation(true)
     } else {
       router.push({
-        pathname: routes.RESUMEN_ORDEN,
+        pathname: routes.TAKE_OUT_SUMMARY,
         params: {
           orderId,
           orderName,
@@ -158,7 +158,7 @@ export default function EscanearProductosPage() {
     if (confirmationType === "incomplete") {
       // Go to resumen even if incomplete - maintain progress
       router.push({
-        pathname: routes.RESUMEN_ORDEN,
+        pathname: routes.TAKE_OUT_SUMMARY,
         params: {
           orderId,
           orderName,

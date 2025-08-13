@@ -25,11 +25,11 @@ export default function MainMenuPage() {
   }
 
   const handleSearch = () => {
-    router.push(routes.CONSULTAR_PRODUCTO)
+    router.push(routes.CONSULT_SCAN)
   }
 
   const handleSacarProducto = () => {
-    router.push(routes.SACAR_PRODUCTO)
+    router.push(routes.TAKE_OUT_MENU)
   }
 
   const handleDevolverProducto = () => {

@@ -3,12 +3,12 @@
 import { View, Text, ScrollView, TouchableOpacity, Dimensions } from "react-native"
 import { ArrowLeft } from "lucide-react-native"
 import { useRouter } from "expo-router"
-import { SecondaryLayout } from "../../components/layout/SecondaryLayout"
-import { OrderListItem } from "../../components/list-items/OrderListItem"
-import { routes } from "../../constants/routes"
-import { PageTitle } from "../../components/headers/PageTitle"
+import { SecondaryLayout } from "../../../components/layout/SecondaryLayout"
+import { OrderListItem } from "../../../components/list-items/OrderListItem"
+import { routes } from "../../../constants/routes"
+import { PageTitle } from "../../../components/headers/PageTitle"
 
-export default function TrabajarOrdenPage() {
+export default function TakeOutOrdersPage() {
   const router = useRouter()
   const { width, height } = Dimensions.get("window")
   const minDimension = Math.min(width, height)
@@ -64,12 +64,12 @@ export default function TrabajarOrdenPage() {
   ]
 
   const handleGoBack = () => {
-    router.push(routes.SACAR_PRODUCTO)
+    router.push(routes.TAKE_OUT_MENU)
   }
 
   const handleOrderSelect = (order) => {
     router.push({
-      pathname: routes.ESCANEAR_PRODUCTOS,
+      pathname: routes.TAKE_OUT_PROCESS_ORDER,
       params: {
         orderId: order.id,
         orderName: order.name,

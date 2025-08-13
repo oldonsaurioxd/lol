@@ -3,13 +3,13 @@
 import { View, Dimensions } from "react-native"
 import { ClipboardList, Package } from "lucide-react-native"
 import { useRouter } from "expo-router"
-import { MainLayout } from "../../components/layout/MainLayout"
-import { MenuOptionItem } from "../../components/list-items/MenuOptionItem"
-import { useAuthStore } from "../../presentation/auth/context/useAuthStore"
-import { routes } from "../../constants/routes"
-import { PageTitleWithLogo } from "../../components/headers/PageTitleWithLogo"
+import { MainLayout } from "../../../components/layout/MainLayout"
+import { MenuOptionItem } from "../../../components/list-items/MenuOptionItem"
+import { useAuthStore } from "../../../presentation/auth/context/useAuthStore"
+import { routes } from "../../../constants/routes"
+import { PageTitleWithLogo } from "../../../components/headers/PageTitleWithLogo"
 
-export default function SacarProductoPage() {
+export default function TakeOutMenuPage() {
   const router = useRouter()
   const { logout } = useAuthStore()
   const { width, height } = Dimensions.get("window")
@@ -33,11 +33,11 @@ export default function SacarProductoPage() {
   }
 
   const handleSearch = () => {
-    router.push(routes.CONSULTAR_PRODUCTO)
+    router.push(routes.CONSULT_SCAN)
   }
 
   const handleTrabajarOrden = () => {
-    router.push(routes.TRABAJAR_ORDEN)
+    router.push(routes.TAKE_OUT_ORDERS)
   }
 
   const handleSacarProducto = () => {

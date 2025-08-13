@@ -1,23 +1,24 @@
+"use client"
+
 import { useState } from "react"
-import { View, TouchableOpacity, Dimensions } from "react-native"
+import { View, TouchableOpacity, Dimensions, Text } from "react-native"
 import { Lock, QrCode } from "lucide-react-native"
 import { useRouter } from "expo-router"
-import { MainLayout } from "../../components/layout/MainLayout"
-import { PageTitleWithLogo } from "../../components/headers/PageTitleWithLogo"
-import { PrimaryButton } from "../../components/PrimaryButton"
-import { UserSelectComponent } from "../../components/forms/UserSelectComponent"
-import { NumericPadModal } from "../../components/modals/NumericPadModal"
-import { useAuthStore } from "../../presentation/auth/context/useAuthStore"
-import { useLoginMutation } from "../../presentation/auth/useAuthQueries"
-import { routes } from "../../constants/routes"
+import { MainLayout } from "../../../components/layout/MainLayout"
+import { PageTitleWithLogo } from "../../../components/headers/PageTitleWithLogo"
+import { PrimaryButton } from "../../../components/PrimaryButton"
+import { UserSelectComponent } from "../../../components/forms/UserSelectComponent"
+import { NumericPadModal } from "../../../components/modals/NumericPadModal"
+import { useAuthStore } from "../../../presentation/auth/context/useAuthStore"
+import { useLoginMutation } from "../../../presentation/auth/useAuthQueries"
+import { routes } from "../../../constants/routes"
 
 export default function LoginPage() {
   const router = useRouter()
   const [showNumericPad, setShowNumericPad] = useState(false)
+  const [loginError, setLoginError] = useState("")
 
-  const { width: rawWidth, height: rawHeight } = Dimensions.get("window")
-  const width = rawWidth || 360
-  const height = rawHeight || 640
+  const { width, height } = Dimensions.get("window")
   const minDimension = Math.min(width, height)
 
   const { selectedUser, password, setSelectedUser, setPassword, clearPassword } = useAuthStore()
@@ -26,18 +27,27 @@ export default function LoginPage() {
   const handleUserSelect = (user) => {
     setSelectedUser(user)
     setShowNumericPad(true)
+    setLoginError("")
   }
 
   const handlePasswordComplete = () => {
     if (selectedUser && password.length === 6) {
+      setLoginError("")
+      
       loginMutation.mutate(
         { userId: selectedUser.id, password },
         {
           onSuccess: (response) => {
             if (response.success) {
               router.push(routes.MAIN_MENU)
+            } else {
+              setLoginError(response.error || "Error de autenticación")
             }
           },
+          onError: (error) => {
+            setLoginError("Error de conexión. Intente nuevamente.")
+            console.error("Login error:", error)
+          }
         },
       )
     }
@@ -55,54 +65,55 @@ export default function LoginPage() {
     console.log("Search product...")
   }
 
-  // Safe responsive sizes
-  const contentPadding = width * 0.05 || 16
-  const passwordMarginBottom = height * 0.04 || 16
-  const buttonSpacing = height * 0.02 || 8
-  const iconSize = minDimension * 0.035 || 12
-  const dotSize = minDimension * 0.018 || 8
-  const passwordPadding = minDimension * 0.025 || 10
+  const contentPadding = width * 0.05
+  const passwordMarginBottom = height * 0.04
+  const buttonSpacing = height * 0.02
+  const iconSize = minDimension * 0.035
+  const dotSize = minDimension * 0.018
+  const passwordPadding = minDimension * 0.025
 
   return (
     <MainLayout onLogoutPress={handleLogout} onSearchPress={handleSearch}>
       <PageTitleWithLogo title="INICIAR SESIÓN" logoSize="large" />
 
-      <View style={{ flex: 1, alignItems: "center", justifyContent: "center", padding: contentPadding }}>
+      <View className="flex-1 items-center justify-center" style={{ padding: contentPadding }}>
         <UserSelectComponent onUserSelect={handleUserSelect} />
 
         <TouchableOpacity
           onPress={() => selectedUser && setShowNumericPad(true)}
           disabled={!selectedUser}
+          className={`w-full border-2 rounded-2xl flex-row items-center ${
+            selectedUser ? "bg-white border-gray-300" : "bg-gray-100 border-gray-200"
+          }`}
           style={{
             padding: passwordPadding,
             marginBottom: passwordMarginBottom,
-            flexDirection: "row",
-            alignItems: "center",
-            borderWidth: 2,
-            borderRadius: 16,
-            width: "100%",
-            backgroundColor: selectedUser ? "white" : "#f3f4f6",
-            borderColor: selectedUser ? "#d1d5db" : "#e5e7eb",
           }}
         >
           <Lock size={iconSize} color={selectedUser ? "#6b7280" : "#9ca3af"} />
-          <View style={{ flexDirection: "row", flex: 1, marginLeft: 8 }}>
+          <View className="flex-row ml-4 flex-1">
             {[...Array(6)].map((_, index) => (
               <View
                 key={index}
+                className={`rounded-full mx-1 ${index < password.length ? "bg-green-500" : "bg-gray-300"}`}
                 style={{
                   width: dotSize,
                   height: dotSize,
-                  borderRadius: dotSize / 2,
-                  marginHorizontal: 2,
-                  backgroundColor: index < password.length ? "#22c55e" : "#d1d5db",
                 }}
               />
             ))}
           </View>
         </TouchableOpacity>
 
-        <View style={{ width: "100%", gap: buttonSpacing }}>
+        {loginError && (
+          <View className="w-full bg-red-50 border border-red-200 rounded-2xl p-4 mb-4">
+            <Text className="text-red-700 text-center" style={{ fontSize: minDimension * 0.025 }}>
+              {loginError}
+            </Text>
+          </View>
+        )}
+
+        <View className="w-full" style={{ gap: buttonSpacing }}>
           <PrimaryButton
             title="Ingresar"
             onPress={handlePasswordComplete}
@@ -129,6 +140,7 @@ export default function LoginPage() {
         onClose={() => {
           setShowNumericPad(false)
           clearPassword()
+          setLoginError("")
         }}
         onPasswordChange={setPassword}
         onComplete={handlePasswordComplete}

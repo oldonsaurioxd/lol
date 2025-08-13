@@ -1,19 +1,19 @@
 "use client"
-//TODO: Refactor to functional component with hooks
+
 import { useState } from "react"
 import { View, Text, TouchableOpacity, Modal, Dimensions } from "react-native"
 import { ArrowLeft, Scan, Keyboard, AlertCircle } from "lucide-react-native"
 import { useRouter } from "expo-router"
-import { SecondaryLayout } from "../../components/layout/SecondaryLayout"
-import { ManualCodeInputModal } from "../../components/modals/ManualCodeInputModal"
-import { DeveloperButton } from "../../components/buttons/DeveloperButton"
-import { PrimaryButton } from "../../components/PrimaryButton"
-import { useProductSearchStore } from "../../presentation/products/context/useProductSearchStore"
-import { useProductCodeMutation } from "../../presentation/products/useProductSearchQueries"
-import { routes } from "../../constants/routes"
-import { PageTitle } from "../../components/headers/PageTitle"
+import { SecondaryLayout } from "../../../components/layout/SecondaryLayout"
+import { ManualCodeInputModal } from "../../../components/modals/ManualCodeInputModal"
+import { DeveloperButton } from "../../../components/buttons/DeveloperButton"
+import { PrimaryButton } from "../../../components/PrimaryButton"
+import { useProductSearchStore } from "../../../presentation/products/context/useProductSearchStore"
+import { useProductCodeMutation } from "../../../presentation/products/useProductSearchQueries"
+import { routes } from "../../../constants/routes"
+import { PageTitle } from "../../../components/headers/PageTitle"
 
-export default function ConsultarProductoPage() {
+export default function ConsultScanPage() {
   const router = useRouter()
   const [showManualInput, setShowManualInput] = useState(false)
   const [isListening, setIsListening] = useState(true)
@@ -74,7 +74,7 @@ export default function ConsultarProductoPage() {
         onSuccess: (response) => {
           if (response.success) {
             router.push({
-              pathname: routes.PRODUCT_INFO,
+              pathname: routes.CONSULT_INFO,
               params: {
                 productCode: code,
                 scanned: "false",
@@ -105,7 +105,7 @@ export default function ConsultarProductoPage() {
         onSuccess: (response) => {
           if (response.success) {
             router.push({
-              pathname: routes.PRODUCT_INFO,
+              pathname: routes.CONSULT_INFO,
               params: {
                 productCode,
                 containerId,
