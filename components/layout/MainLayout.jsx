@@ -1,4 +1,4 @@
-import { SafeAreaView, StatusBar, View, TouchableOpacity, Text } from "react-native"
+import { SafeAreaView, StatusBar, View, TouchableOpacity, Text, Dimensions } from "react-native"
 import { ArrowLeft, RotateCcw, Power, Search } from "lucide-react-native"
 
 export const MainLayout = ({
@@ -13,48 +13,85 @@ export const MainLayout = ({
   onLogoutPress,
   onSearchPress,
 }) => {
+  const { width, height } = Dimensions.get("window")
+  const minDimension = Math.min(width, height)
+
+  // Calculate responsive sizes
+  const iconSize = minDimension * 0.025 // 2.5% of smallest dimension
+  const fontSize = minDimension * 0.018 // 1.8% of smallest dimension
+  const padding = Math.min(width * 0.02, height * 0.025) // 2% of width or 2.5% of height, whichever is smaller
+  const borderPadding = Math.min(width * 0.008, height * 0.01) // Border padding
+  const titleFontSize = minDimension * 0.035 // 3.5% for titles
+  const subtitleFontSize = minDimension * 0.022 // 2.2% for subtitles
+
   return (
-    <SafeAreaView className="flex-1 bg-green-500" style={{ padding: 8 }}>
+    <SafeAreaView className="flex-1 bg-green-500" style={{ padding: borderPadding }}>
       <StatusBar barStyle="light-content" backgroundColor="#22c55e" />
 
-
+      {/* Green border area with buttons */}
       <View className="flex-1">
         {/* Top buttons */}
-        <View className="flex-row justify-between items-center p-4">
+        <View className="flex-row justify-between items-center" style={{ padding }}>
           {/* Top Left - Back button */}
-          <View className="w-32">
+          <View style={{ width: width * 0.25 }}>
             {showBackButton && (
               <TouchableOpacity onPress={onBackPress} className="flex-row items-center">
-                <ArrowLeft size={20} color="white" />
-                <Text className="text-white font-bold text-sm ml-2">VOLVER</Text>
+                <ArrowLeft size={iconSize} color="white" />
+                <Text className="text-white font-bold ml-2" style={{ fontSize }}>
+                  VOLVER
+                </Text>
               </TouchableOpacity>
             )}
           </View>
 
-          {/* Top Right - Sync or Logout button ( exclusive) */}
-          <View className="w-40 items-end">
+          {/* Top Right - Sync or Logout button */}
+          <View style={{ width: width * 0.3 }} className="items-end">
             {showSyncButton && (
               <TouchableOpacity onPress={onSyncPress} className="flex-row items-center">
-                <RotateCcw size={20} color="white" />
-                <Text className="text-white font-bold text-sm ml-2">SINCRONIZAR</Text>
+                <RotateCcw size={iconSize} color="white" />
+                <Text className="text-white font-bold ml-2" style={{ fontSize }}>
+                  SINCRONIZAR
+                </Text>
               </TouchableOpacity>
             )}
             {showLogoutButton && !showSyncButton && (
               <TouchableOpacity onPress={onLogoutPress} className="flex-row items-center">
-                <Power size={20} color="white" />
-                <Text className="text-white font-bold text-sm ml-2">CERRAR SESIÓN</Text>
+                <Power size={iconSize} color="white" />
+                <Text className="text-white font-bold ml-2" style={{ fontSize }}>
+                  CERRAR SESIÓN
+                </Text>
               </TouchableOpacity>
             )}
           </View>
         </View>
 
-        {/* Main content area */}
-        <View className="flex-1 bg-white rounded-2xl shadow-lg mx-2 mb-2">
+        {/* White content box with shadow */}
+        <View
+          className="flex-1 bg-white rounded-2xl shadow-lg"
+          style={{
+            marginHorizontal: borderPadding * 2,
+            marginBottom: borderPadding,
+          }}
+        >
           {/* Title section */}
           {(title || subtitle) && (
-            <View className="items-center p-4 border-b border-gray-200">
-              {title && <Text className="text-2xl font-bold text-gray-800">{title}</Text>}
-              {subtitle && <Text className="text-base text-gray-600 mt-1 text-center">{subtitle}</Text>}
+            <View className="items-center border-b border-gray-200" style={{ padding }}>
+              {title && (
+                <Text className="font-bold text-gray-800" style={{ fontSize: titleFontSize }}>
+                  {title}
+                </Text>
+              )}
+              {subtitle && (
+                <Text
+                  className="text-gray-600 text-center"
+                  style={{
+                    fontSize: subtitleFontSize,
+                    marginTop: height * 0.005,
+                  }}
+                >
+                  {subtitle}
+                </Text>
+              )}
             </View>
           )}
 
@@ -62,17 +99,21 @@ export const MainLayout = ({
         </View>
 
         {/* Bottom buttons */}
-        <View className="flex-row justify-between items-center p-4">
+        <View className="flex-row justify-between items-center" style={{ padding }}>
           {/* Bottom Left - Power button */}
           <TouchableOpacity onPress={onLogoutPress} className="flex-row items-center">
-            <Power size={20} color="white" />
-            <Text className="text-white font-bold text-sm ml-2">APAGAR</Text>
+            <Power size={iconSize} color="white" />
+            <Text className="text-white font-bold ml-2" style={{ fontSize }}>
+              APAGAR
+            </Text>
           </TouchableOpacity>
 
           {/* Bottom Right - Search button */}
           <TouchableOpacity onPress={onSearchPress} className="flex-row items-center">
-            <Search size={20} color="white" />
-            <Text className="text-white font-bold text-sm ml-2">CONSULTAR PRODUCTO</Text>
+            <Search size={iconSize} color="white" />
+            <Text className="text-white font-bold ml-2" style={{ fontSize }}>
+              CONSULTAR PRODUCTO
+            </Text>
           </TouchableOpacity>
         </View>
       </View>

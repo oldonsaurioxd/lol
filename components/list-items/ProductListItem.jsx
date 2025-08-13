@@ -1,7 +1,21 @@
-import { View, Text } from "react-native"
+import { View, Text, Dimensions } from "react-native"
 import { CheckCircle } from "lucide-react-native"
 
 export const ProductListItem = ({ product, showProgress = true, showContainers = false }) => {
+  const { width, height } = Dimensions.get("window")
+  const minDimension = Math.min(width, height)
+
+  // Reduced sizes for better fit
+  const titleFontSize = minDimension * 0.025 // Reduced from 0.032
+  const quantityFontSize = minDimension * 0.022 // Reduced from 0.028
+  const statusFontSize = minDimension * 0.02 // Reduced from 0.025
+  const containerFontSize = minDimension * 0.016 // Reduced from 0.02
+  const containerLabelFontSize = minDimension * 0.015 // Reduced from 0.018
+  const padding = minDimension * 0.025 // Reduced from 0.03
+  const marginBottom = minDimension * 0.015 // Reduced from 0.02
+  const iconSize = minDimension * 0.02 // Reduced from 0.025
+  const progressHeight = minDimension * 0.015 // Reduced from 0.02
+
   const getStatusColor = (status) => {
     switch (status) {
       case "completed":
@@ -51,18 +65,44 @@ export const ProductListItem = ({ product, showProgress = true, showContainers =
   }
 
   return (
-    <View className={`p-6 rounded-2xl border-2 mb-4 ${getStatusColor(product.status)}`}>
-      <View className="flex-row items-center justify-between mb-4">
-        <View className="flex-1 mr-6">
-          <Text className="text-xl font-bold text-gray-800 mb-2">{product.name}</Text>
+    <View
+      className={`rounded-2xl border-2 ${getStatusColor(product.status)}`}
+      style={{
+        padding,
+        marginBottom,
+      }}
+    >
+      <View className="flex-row items-center justify-between" style={{ marginBottom: marginBottom * 0.75 }}>
+        <View className="flex-1" style={{ marginRight: padding }}>
+          <Text
+            className="font-bold text-gray-800"
+            style={{
+              fontSize: titleFontSize,
+              marginBottom: marginBottom * 0.5,
+            }}
+          >
+            {product.name}
+          </Text>
 
           {showContainers && product.scannedContainers && product.scannedContainers.length > 0 && (
-            <View className="mt-2">
-              <Text className="text-sm text-gray-600 font-semibold mb-1">Contenedores escaneados:</Text>
+            <View style={{ marginTop: marginBottom * 0.5 }}>
+              <Text
+                className="text-gray-600 font-semibold"
+                style={{
+                  fontSize: containerLabelFontSize,
+                  marginBottom: marginBottom * 0.25,
+                }}
+              >
+                Contenedores escaneados:
+              </Text>
               {product.scannedContainers.map((container, index) => (
-                <View key={container.id} className="flex-row items-center mb-1">
-                  <CheckCircle size={16} color="#22c55e" />
-                  <Text className="text-sm text-gray-700 ml-2">
+                <View
+                  key={container.id}
+                  className="flex-row items-center"
+                  style={{ marginBottom: marginBottom * 0.25 }}
+                >
+                  <CheckCircle size={iconSize} color="#22c55e" />
+                  <Text className="text-gray-700 ml-2" style={{ fontSize: containerFontSize }}>
                     {container.type} - {container.amount} {product.unit}
                   </Text>
                 </View>
@@ -72,21 +112,24 @@ export const ProductListItem = ({ product, showProgress = true, showContainers =
         </View>
 
         <View className="items-end">
-          <Text className="text-2xl font-bold text-gray-800">
+          <Text className="font-bold text-gray-800" style={{ fontSize: quantityFontSize }}>
             {product.current.toFixed(2)} de {product.needed.toFixed(2)}
             {product.unit}
           </Text>
-          <Text className={`text-lg font-bold ${getStatusTextColor(product.status)}`}>
+          <Text className={`font-bold ${getStatusTextColor(product.status)}`} style={{ fontSize: statusFontSize }}>
             {getStatusText(product.status)}
           </Text>
         </View>
       </View>
 
       {showProgress && (
-        <View className="w-full bg-gray-200 rounded-full h-4">
+        <View className="w-full bg-gray-200 rounded-full" style={{ height: progressHeight }}>
           <View
-            className={`h-4 rounded-full ${getProgressBarColor(product.status)}`}
-            style={{ width: `${getProgressPercentage(product.current, product.needed)}%` }}
+            className={`rounded-full ${getProgressBarColor(product.status)}`}
+            style={{
+              width: `${getProgressPercentage(product.current, product.needed)}%`,
+              height: progressHeight,
+            }}
           />
         </View>
       )}

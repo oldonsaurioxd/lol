@@ -1,27 +1,37 @@
-import { View, Image } from "react-native"
+import { View, Image, Dimensions } from "react-native"
 
-export const Logo = ({ size = "medium", source=1 }) => {
+export const Logo = ({ size = "medium", source }) => {
+  const { width, height } = Dimensions.get("window")
+  const minDimension = Math.min(width, height)
+
   const getSizeStyles = () => {
+    let baseSize
+    let testing = 2.5
     switch (size) {
       case "small":
-        return { width: 300, height: 60 }
+        baseSize = minDimension * 0.08 * testing
+        break
       case "medium":
-        return { width: 300, height: 80 }
+        baseSize = minDimension * 0.12 * testing
+        break
       case "large":
-        return { width:300, height: 120 }
+        baseSize = minDimension * 0.16 * testing
+        break
       default:
-        return { width: 80, height: 80 }
+        baseSize = minDimension * 0.12 * testing
     }
+
+    return { width: baseSize, height: baseSize/3 }
   }
 
   if (source) {
-    return <Image source='../assets/assets/ailow.png' style={getSizeStyles()} resizeMode="contain" />
+    return <Image source={source} style={getSizeStyles()} resizeMode="contain" />
   }
 
-
-  return (
+  // Fallback placeholder
+  return <Image source="../assets/assets/ailow.png" style={getSizeStyles()} resizeMode="contain" />
+    {/*
     <View className="bg-green-100 rounded-2xl items-center justify-center" style={getSizeStyles()}>
-      {/* Placeholder*/}
-    </View>
-  )
+       Placeholder for logo 
+    </View>*/}
 }

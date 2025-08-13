@@ -1,7 +1,7 @@
 "use client"
-
+//TODO: Refactor to functional component with hooks
 import { useState, useEffect } from "react"
-import { View, Text, ScrollView, TouchableOpacity, Modal } from "react-native"
+import { View, Text, ScrollView, TouchableOpacity, Modal, Dimensions } from "react-native"
 import { Scan, CheckCircle, Package, ArrowLeft } from "lucide-react-native"
 import { useRouter, useLocalSearchParams } from "expo-router"
 import { SecondaryLayout } from "../../components/layout/SecondaryLayout"
@@ -24,9 +24,45 @@ export default function EscanearProductosPage() {
   const [errorMessage, setErrorMessage] = useState("")
   const [showError, setShowError] = useState(false)
 
+  const { width, height } = Dimensions.get("window")
+  const minDimension = Math.min(width, height)
+
   const { products, setProducts, isScanning } = useInventoryStore()
   const { saveOrderProgress, getOrderProgress, clearOrderProgress } = useOrderProgressStore()
   const scanMutation = useScanProductMutation()
+
+  // Fully responsive sizing for all screen sizes
+  const isSmallScreen = width < 768
+  const isMediumScreen = width >= 768 && width < 1024
+  const isLargeScreen = width >= 1024
+
+  // Responsive modal dimensions
+  const getModalWidth = () => {
+    if (isSmallScreen) return width * 0.9 // 90% on small screens
+    if (isMediumScreen) return width * 0.65 // 65% on medium screens
+    return Math.min(width * 0.5, 600) // Max 600px on large screens
+  }
+
+  const getModalMaxHeight = () => {
+    return height * 0.8 // Never exceed 80% of screen height
+  }
+
+  // Responsive font sizes and spacing
+  const padding = minDimension * 0.03
+  const marginBottom = minDimension * 0.02
+  const progressFontSize = minDimension * 0.028
+  const progressPercentFontSize = minDimension * 0.032
+  const progressHeight = minDimension * 0.015
+  const buttonSpacing = minDimension * 0.025
+  const modalPadding = isSmallScreen ? minDimension * 0.045 : Math.min(minDimension * 0.035, 28)
+  const modalTitleFontSize = isSmallScreen ? minDimension * 0.045 : Math.min(minDimension * 0.035, 28)
+  const modalTextFontSize = isSmallScreen ? minDimension * 0.032 : Math.min(minDimension * 0.025, 20)
+  const modalLabelFontSize = isSmallScreen ? minDimension * 0.025 : Math.min(minDimension * 0.02, 16)
+  const modalQuantityFontSize = isSmallScreen ? minDimension * 0.04 : Math.min(minDimension * 0.032, 26)
+  const iconSize = isSmallScreen ? minDimension * 0.06 : Math.min(minDimension * 0.05, 40)
+  const iconContainerSize = isSmallScreen ? minDimension * 0.12 : Math.min(minDimension * 0.1, 80)
+  const borderRadius = isSmallScreen ? minDimension * 0.03 : Math.min(minDimension * 0.025, 20)
+  const minButtonHeight = isSmallScreen ? minDimension * 0.08 : Math.min(minDimension * 0.06, 48)
 
   // Mock products data
   const mockProducts = [
@@ -78,7 +114,7 @@ export default function EscanearProductosPage() {
   ]
 
   useEffect(() => {
-    // load existing progress for this order (coming from resumen)
+    // Try to load existing progress for this order
     const existingProgress = getOrderProgress(orderId)
     if (existingProgress && existingProgress.products) {
       setProducts(existingProgress.products)
@@ -120,7 +156,7 @@ export default function EscanearProductosPage() {
   const handleConfirmAction = () => {
     setShowConfirmation(false)
     if (confirmationType === "incomplete") {
-      // Go to resumen
+      // Go to resumen even if incomplete - maintain progress
       router.push({
         pathname: routes.RESUMEN_ORDEN,
         params: {
@@ -130,7 +166,7 @@ export default function EscanearProductosPage() {
         },
       })
     } else {
-      // Going back to orders ->> clear progress
+      // Going back to orders list - clear progress and navigate
       clearOrderProgress(orderId)
       router.back()
     }
@@ -171,41 +207,48 @@ export default function EscanearProductosPage() {
   return (
     <SecondaryLayout>
       {/* Header with back button and title inside white box */}
-      <View className="p-6 border-b border-gray-200">
-        <View className="flex-row items-center mb-4">
+      <View className="border-b border-gray-200" style={{ padding }}>
+        <View className="flex-row items-center" style={{ marginBottom }}>
           <TouchableOpacity onPress={handleGoBack} className="flex-row items-center">
-            <ArrowLeft size={24} color="#22c55e" />
-            <Text className="text-green-500 font-bold text-lg ml-3">VOLVER</Text>
+            <ArrowLeft size={minDimension * 0.035} color="#22c55e" />
+            <Text className="text-green-500 font-bold ml-3" style={{ fontSize: minDimension * 0.028 }}>
+              VOLVER
+            </Text>
           </TouchableOpacity>
         </View>
         <PageTitle title="ESCANEA LOS PRODUCTOS" subtitle={`${orderName} (${orderId})`} />
       </View>
 
       {/* Progress Summary */}
-      <View className="p-6 bg-green-50 border-b border-green-200">
-        <View className="flex-row items-center justify-between mb-3">
-          <Text className="text-green-700 font-bold text-lg">
+      <View className="bg-green-50 border-b border-green-200" style={{ padding }}>
+        <View className="flex-row items-center justify-between" style={{ marginBottom: marginBottom * 0.75 }}>
+          <Text className="text-green-700 font-bold" style={{ fontSize: progressFontSize }}>
             Progreso: {completedCount}/{totalCount} productos
           </Text>
-          <Text className="text-green-600 font-bold text-xl">{Math.round((completedCount / totalCount) * 100)}%</Text>
+          <Text className="text-green-600 font-bold" style={{ fontSize: progressPercentFontSize }}>
+            {Math.round((completedCount / totalCount) * 100)}%
+          </Text>
         </View>
-        <View className="w-full bg-green-200 rounded-full h-3">
+        <View className="w-full bg-green-200 rounded-full" style={{ height: progressHeight }}>
           <View
-            className="h-3 bg-green-500 rounded-full"
-            style={{ width: `${(completedCount / totalCount) * 100}%` }}
+            className="bg-green-500 rounded-full"
+            style={{
+              width: `${(completedCount / totalCount) * 100}%`,
+              height: progressHeight,
+            }}
           />
         </View>
       </View>
 
       {/* Products List */}
-      <ScrollView className="flex-1 p-6" showsVerticalScrollIndicator={false}>
+      <ScrollView className="flex-1" style={{ padding }} showsVerticalScrollIndicator={false}>
         {products.map((product) => (
           <ProductListItem key={product.id} product={product} showProgress={true} showContainers={true} />
         ))}
       </ScrollView>
 
-      {/* Scanning Button*/}
-      <View className="p-6 border-t border-gray-200">
+      {/* Scanning Button */}
+      <View className="border-t border-gray-200" style={{ padding }}>
         <PrimaryButton
           title={
             isScanning ? "ESCANEANDO..." : completedCount === totalCount ? "TODOS COMPLETADOS" : "ESCANEAR CONTENEDOR"
@@ -219,7 +262,7 @@ export default function EscanearProductosPage() {
           size="large"
         />
 
-        <View className="flex-row justify-center space-x-6 mt-4">
+        <View className="flex-row justify-center" style={{ gap: buttonSpacing, marginTop: buttonSpacing }}>
           <PrimaryButton title="CANCELAR" onPress={handleGoBack} variant="danger" />
           <PrimaryButton title="SIGUIENTE" onPress={handleNext} variant="primary" />
         </View>
@@ -240,66 +283,228 @@ export default function EscanearProductosPage() {
         cancelText={confirmationType === "back" ? "Seguir Trabajando" : "Seguir Escaneando"}
       />
 
-      {/* Success Scan Result Popup */}
+      {/* Success Scan Result Modal */}
       <Modal
         visible={showScanResult}
-        transparent={true}
         animationType="fade"
+        presentationStyle="pageSheet"
         onRequestClose={() => setShowScanResult(false)}
       >
-        <View className="flex-1 justify-center items-center bg-black/50">
-          <View className="bg-white rounded-3xl p-8 mx-8 max-w-md">
-            <View className="items-center mb-6">
-              <View className="w-16 h-16 bg-green-100 rounded-full items-center justify-center mb-4">
-                <CheckCircle size={32} color="#22c55e" />
+        {/* Full screen darker background */}
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: "rgba(0,0,0,0.8)", // Darker background
+            justifyContent: "center",
+            alignItems: "center",
+            padding: modalPadding,
+          }}
+        >
+          {/* Responsive centered modal content */}
+          <View
+            className="bg-white shadow-2xl"
+            style={{
+              width: getModalWidth(),
+              maxHeight: getModalMaxHeight(),
+              borderRadius: borderRadius,
+              padding: modalPadding,
+            }}
+          >
+            <View className="items-center" style={{ marginBottom: modalPadding * 0.75 }}>
+              <View
+                className="bg-green-100 rounded-full items-center justify-center"
+                style={{
+                  width: iconContainerSize,
+                  height: iconContainerSize,
+                  marginBottom: modalPadding * 0.5,
+                }}
+              >
+                <CheckCircle size={iconSize} color="#22c55e" />
               </View>
-              <Text className="text-2xl font-bold text-gray-800 mb-2 text-center">¡Contenedor Escaneado!</Text>
+              <Text
+                className="font-bold text-gray-800 text-center"
+                style={{
+                  fontSize: modalTitleFontSize,
+                  marginBottom: modalPadding * 0.25,
+                  lineHeight: modalTitleFontSize * 1.3,
+                }}
+              >
+                ¡Contenedor Escaneado!
+              </Text>
             </View>
 
             {scanResult && (
-              <View className="space-y-3 mb-6">
-                <View className="bg-gray-50 p-4 rounded-xl">
-                  <Text className="text-sm text-gray-600 mb-1">Producto</Text>
-                  <Text className="text-lg font-bold text-gray-800">{scanResult.productName}</Text>
+              <View style={{ gap: modalPadding * 0.375, marginBottom: modalPadding * 0.75 }}>
+                <View className="bg-gray-50 rounded-xl" style={{ padding: modalPadding * 0.5 }}>
+                  <Text
+                    className="text-gray-600"
+                    style={{ fontSize: modalLabelFontSize, marginBottom: modalPadding * 0.125 }}
+                  >
+                    Producto
+                  </Text>
+                  <Text
+                    className="font-bold text-gray-800"
+                    style={{
+                      fontSize: modalTextFontSize,
+                      lineHeight: modalTextFontSize * 1.3,
+                    }}
+                  >
+                    {scanResult.productName}
+                  </Text>
                 </View>
 
-                <View className="bg-gray-50 p-4 rounded-xl">
-                  <Text className="text-sm text-gray-600 mb-1">Contenedor</Text>
-                  <Text className="text-lg font-bold text-gray-800">
+                <View className="bg-gray-50 rounded-xl" style={{ padding: modalPadding * 0.5 }}>
+                  <Text
+                    className="text-gray-600"
+                    style={{ fontSize: modalLabelFontSize, marginBottom: modalPadding * 0.125 }}
+                  >
+                    Contenedor
+                  </Text>
+                  <Text
+                    className="font-bold text-gray-800"
+                    style={{
+                      fontSize: modalTextFontSize,
+                      lineHeight: modalTextFontSize * 1.3,
+                    }}
+                  >
                     {scanResult.containerType} ({scanResult.containerId})
                   </Text>
                 </View>
 
-                <View className="bg-green-50 p-4 rounded-xl">
-                  <Text className="text-sm text-green-600 mb-1">Cantidad Agregada</Text>
-                  <Text className="text-2xl font-bold text-green-600">
+                <View className="bg-green-50 rounded-xl" style={{ padding: modalPadding * 0.5 }}>
+                  <Text
+                    className="text-green-600"
+                    style={{ fontSize: modalLabelFontSize, marginBottom: modalPadding * 0.125 }}
+                  >
+                    Cantidad Agregada
+                  </Text>
+                  <Text
+                    className="font-bold text-green-600"
+                    style={{
+                      fontSize: modalQuantityFontSize,
+                      lineHeight: modalQuantityFontSize * 1.3,
+                    }}
+                  >
                     {scanResult.amount} {scanResult.unit}
                   </Text>
                 </View>
               </View>
             )}
 
-            <PrimaryButton title="CONTINUAR" onPress={() => setShowScanResult(false)} fullWidth />
+            <TouchableOpacity
+              onPress={() => setShowScanResult(false)}
+              className="bg-green-500"
+              style={{
+                padding: modalPadding * 0.4,
+                borderRadius: borderRadius * 0.8,
+                minHeight: minButtonHeight,
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              <Text
+                className="text-white font-bold text-center"
+                style={{
+                  fontSize: modalTextFontSize,
+                  lineHeight: modalTextFontSize * 1.2,
+                }}
+              >
+                CONTINUAR
+              </Text>
+            </TouchableOpacity>
           </View>
         </View>
       </Modal>
 
-      {/* Error Message Popup */}
-      <Modal visible={showError} transparent={true} animationType="fade" onRequestClose={() => setShowError(false)}>
-        <View className="flex-1 justify-center items-center bg-black/50">
-          <View className="bg-white rounded-3xl p-8 mx-8 max-w-md">
-            <View className="items-center mb-6">
-              <View className="w-16 h-16 bg-red-100 rounded-full items-center justify-center mb-4">
-                <Package size={32} color="#ef4444" />
+      {/* Error Modal */}
+      <Modal
+        visible={showError}
+        animationType="fade"
+        presentationStyle="pageSheet"
+        onRequestClose={() => setShowError(false)}
+      >
+        {/* Full screen darker background */}
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: "rgba(0,0,0,0.8)", // Darker background
+            justifyContent: "center",
+            alignItems: "center",
+            padding: modalPadding,
+          }}
+        >
+          {/* Responsive centered modal content */}
+          <View
+            className="bg-white shadow-2xl"
+            style={{
+              width: getModalWidth(),
+              maxHeight: getModalMaxHeight(),
+              borderRadius: borderRadius,
+              padding: modalPadding,
+            }}
+          >
+            <View className="items-center" style={{ marginBottom: modalPadding * 0.75 }}>
+              <View
+                className="bg-red-100 rounded-full items-center justify-center"
+                style={{
+                  width: iconContainerSize,
+                  height: iconContainerSize,
+                  marginBottom: modalPadding * 0.5,
+                }}
+              >
+                <Package size={iconSize} color="#ef4444" />
               </View>
-              <Text className="text-2xl font-bold text-gray-800 mb-2 text-center">Error</Text>
+              <Text
+                className="font-bold text-gray-800 text-center"
+                style={{
+                  fontSize: modalTitleFontSize,
+                  marginBottom: modalPadding * 0.25,
+                  lineHeight: modalTitleFontSize * 1.3,
+                }}
+              >
+                Error
+              </Text>
             </View>
 
-            <View className="bg-red-50 p-4 rounded-xl mb-6">
-              <Text className="text-lg text-red-700 text-center">{errorMessage}</Text>
+            <View
+              className="bg-red-50 rounded-xl"
+              style={{
+                padding: modalPadding * 0.5,
+                marginBottom: modalPadding * 0.75,
+              }}
+            >
+              <Text
+                className="text-red-700 text-center"
+                style={{
+                  fontSize: modalTextFontSize,
+                  lineHeight: modalTextFontSize * 1.4,
+                }}
+              >
+                {errorMessage}
+              </Text>
             </View>
 
-            <PrimaryButton title="CERRAR" onPress={() => setShowError(false)} variant="danger" fullWidth />
+            <TouchableOpacity
+              onPress={() => setShowError(false)}
+              className="bg-red-500"
+              style={{
+                padding: modalPadding * 0.4,
+                borderRadius: borderRadius * 0.8,
+                minHeight: minButtonHeight,
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              <Text
+                className="text-white font-bold text-center"
+                style={{
+                  fontSize: modalTextFontSize,
+                  lineHeight: modalTextFontSize * 1.2,
+                }}
+              >
+                CERRAR
+              </Text>
+            </TouchableOpacity>
           </View>
         </View>
       </Modal>

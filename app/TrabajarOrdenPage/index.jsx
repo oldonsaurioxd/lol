@@ -1,6 +1,6 @@
 "use client"
 
-import { View, Text, ScrollView, TouchableOpacity } from "react-native"
+import { View, Text, ScrollView, TouchableOpacity, Dimensions } from "react-native"
 import { ArrowLeft } from "lucide-react-native"
 import { useRouter } from "expo-router"
 import { SecondaryLayout } from "../../components/layout/SecondaryLayout"
@@ -10,8 +10,15 @@ import { PageTitle } from "../../components/headers/PageTitle"
 
 export default function TrabajarOrdenPage() {
   const router = useRouter()
+  const { width, height } = Dimensions.get("window")
+  const minDimension = Math.min(width, height)
 
-  //
+  // Reduced padding for better fit
+  const padding = minDimension * 0.025 // Reduced from 0.03
+  const headerFontSize = minDimension * 0.02 // Reduced from 0.025
+  const marginBottom = minDimension * 0.015 // Reduced from 0.02
+
+  // Enhanced mock orders data with product details
   const orders = [
     {
       id: "ORD-001",
@@ -72,11 +79,14 @@ export default function TrabajarOrdenPage() {
 
   return (
     <SecondaryLayout>
-      <View className="p-6 border-b border-gray-200">
-        <View className="flex-row items-center mb-4">
+      {/* Header with back button and title inside white box */}
+      <View className="border-b border-gray-200" style={{ padding }}>
+        <View className="flex-row items-center" style={{ marginBottom }}>
           <TouchableOpacity onPress={handleGoBack} className="flex-row items-center">
-            <ArrowLeft size={24} color="#22c55e" />
-            <Text className="text-green-500 font-bold text-lg ml-3">VOLVER</Text>
+            <ArrowLeft size={minDimension * 0.03} color="#22c55e" />
+            <Text className="text-green-500 font-bold ml-3" style={{ fontSize: minDimension * 0.025 }}>
+              VOLVER
+            </Text>
           </TouchableOpacity>
         </View>
         <PageTitle title="TRABAJAR ORDEN DE APLICACIÓN" subtitle="Selecciona una orden para procesar" />
@@ -85,28 +95,39 @@ export default function TrabajarOrdenPage() {
       {/* Orders list with column headers */}
       <View className="flex-1">
         {/* Column Headers */}
-        <View className="px-6 py-4 bg-gray-50 border-b border-gray-200">
+        <View
+          className="bg-gray-50 border-b border-gray-200"
+          style={{ paddingHorizontal: padding, paddingVertical: padding * 0.6 }}
+        >
           <View className="flex-row items-center">
-            <View className="w-20 mr-4">
-              <Text className="text-sm font-bold text-gray-700">ID</Text>
+            <View style={{ width: width * 0.1, marginRight: padding }}>
+              <Text className="font-bold text-gray-700" style={{ fontSize: headerFontSize }}>
+                ID
+              </Text>
             </View>
-            <View className="w-16 mr-6">
-              <Text className="text-sm font-bold text-gray-700"></Text>
+            <View style={{ width: width * 0.06, marginRight: padding }}>
+              <Text className="font-bold text-gray-700" style={{ fontSize: headerFontSize }}></Text>
             </View>
-            <View className="flex-1 mr-6">
-              <Text className="text-sm font-bold text-gray-700">Orden</Text>
+            <View className="flex-1" style={{ marginRight: padding }}>
+              <Text className="font-bold text-gray-700" style={{ fontSize: headerFontSize }}>
+                Orden
+              </Text>
             </View>
-            <View className="w-24 mr-6 items-center">
-              <Text className="text-sm font-bold text-gray-700">Total</Text>
+            <View className="items-center" style={{ width: width * 0.12, marginRight: padding }}>
+              <Text className="font-bold text-gray-700" style={{ fontSize: headerFontSize }}>
+                Total
+              </Text>
             </View>
-            <View className="w-48">
-              <Text className="text-sm font-bold text-gray-700">Productos</Text>
+            <View style={{ width: width * 0.28 }}>
+              <Text className="font-bold text-gray-700" style={{ fontSize: headerFontSize }}>
+                Productos
+              </Text>
             </View>
           </View>
         </View>
 
         {/* Orders List */}
-        <ScrollView className="flex-1 p-4" showsVerticalScrollIndicator={false}>
+        <ScrollView className="flex-1" style={{ padding: padding * 0.6 }} showsVerticalScrollIndicator={false}>
           {orders.map((order) => (
             <OrderListItem key={order.id} order={order} onPress={handleOrderSelect} />
           ))}

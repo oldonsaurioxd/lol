@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { View, Text, ScrollView, TouchableOpacity } from "react-native"
+import { View, Text, ScrollView, TouchableOpacity, Dimensions } from "react-native"
 import { Send, ArrowLeft } from "lucide-react-native"
 import { useRouter, useLocalSearchParams } from "expo-router"
 import { SecondaryLayout } from "../../components/layout/SecondaryLayout"
@@ -17,7 +17,19 @@ export default function ResumenOrdenPage() {
   const [summaryData, setSummaryData] = useState([])
   const { clearOrderProgress } = useOrderProgressStore()
 
+  const { width, height } = Dimensions.get("window")
+  const minDimension = Math.min(width, height)
+
+  // Much smaller sizes for better fit on small devices
+  const padding = minDimension * 0.02 // Reduced from 0.03
+  const marginBottom = minDimension * 0.015 // Reduced from 0.02
+  const headerFontSize = minDimension * 0.02 // Reduced from 0.025
+  const emptyStateFontSize = minDimension * 0.025 // Reduced from 0.032
+  const summaryFontSize = minDimension * 0.022 // Reduced from 0.028
+  const summaryCountFontSize = minDimension * 0.028 // Reduced from 0.035
+
   useEffect(() => {
+    // Parse the products data and add warehouse/operator info
     let products = []
     try {
       products = productsData ? JSON.parse(productsData) : []
@@ -25,11 +37,12 @@ export default function ResumenOrdenPage() {
       console.error("Error parsing products data:", error)
     }
 
+    // Mock warehouse and operator assignments for each product
     const mockWarehouses = ["Bodega AQ", "Bodega Norte", "Bodega Sur", "Bodega Central"]
     const mockOperators = ["Juan Pérez", "María García", "Carlos López", "Ana Martínez"]
 
     const summaryWithDetails = products
-      .filter((product) => product.current > 0)
+      .filter((product) => product.current > 0) // Only show products that were actually scanned
       .map((product, index) => ({
         id: product.id,
         name: product.name,
@@ -43,11 +56,13 @@ export default function ResumenOrdenPage() {
   }, [productsData])
 
   const handleGoBack = () => {
+    // Going back to escanear productos - maintain progress
     router.back()
   }
 
   const handleSend = () => {
     console.log("Sending summary data:", summaryData)
+    // Clear progress after successful send
     clearOrderProgress(orderId)
     router.push(routes.MAIN_MENU)
   }
@@ -55,51 +70,70 @@ export default function ResumenOrdenPage() {
   return (
     <SecondaryLayout>
       {/* Header with back button and title */}
-      <View className="p-6 border-b border-gray-200">
-        <View className="flex-row items-center mb-4">
+      <View className="border-b border-gray-200" style={{ padding }}>
+        <View className="flex-row items-center" style={{ marginBottom }}>
           <TouchableOpacity onPress={handleGoBack} className="flex-row items-center">
-            <ArrowLeft size={24} color="#22c55e" />
-            <Text className="text-green-500 font-bold text-lg ml-3">VOLVER</Text>
+            <ArrowLeft size={minDimension * 0.03} color="#22c55e" />
+            <Text className="text-green-500 font-bold ml-3" style={{ fontSize: minDimension * 0.025 }}>
+              VOLVER
+            </Text>
           </TouchableOpacity>
         </View>
         <PageTitle title="RESUMEN" subtitle={`${orderName} (${orderId})`} />
       </View>
 
       {/* Column Headers */}
-      <View className="px-6 py-4 bg-gray-50 border-b border-gray-200">
+      <View
+        className="bg-gray-50 border-b border-gray-200"
+        style={{ paddingHorizontal: padding, paddingVertical: padding * 0.6 }}
+      >
         <View className="flex-row items-center">
-          <View className="flex-2 mr-4">
-            <Text className="text-lg font-bold text-gray-700">Producto</Text>
+          <View className="flex-2" style={{ marginRight: padding }}>
+            <Text className="font-bold text-gray-700" style={{ fontSize: headerFontSize }}>
+              Producto
+            </Text>
           </View>
-          <View className="w-24 mr-4 items-center">
-            <Text className="text-lg font-bold text-gray-700">Cantidad</Text>
+          <View className="items-center" style={{ width: width * 0.13, marginRight: padding }}>
+            <Text className="font-bold text-gray-700" style={{ fontSize: headerFontSize }}>
+              Cantidad
+            </Text>
           </View>
-          <View className="w-28 mr-4 items-center">
-            <Text className="text-lg font-bold text-gray-700">Bodega</Text>
+          <View className="items-center" style={{ width: width * 0.16, marginRight: padding }}>
+            <Text className="font-bold text-gray-700" style={{ fontSize: headerFontSize }}>
+              Bodega
+            </Text>
           </View>
-          <View className="w-28 items-center">
-            <Text className="text-lg font-bold text-gray-700">Operador</Text>
+          <View className="items-center" style={{ width: width * 0.16 }}>
+            <Text className="font-bold text-gray-700" style={{ fontSize: headerFontSize }}>
+              Operador
+            </Text>
           </View>
         </View>
       </View>
 
       {/* Products List */}
-      <ScrollView className="flex-1 p-4" showsVerticalScrollIndicator={false}>
+      <ScrollView className="flex-1" style={{ padding: padding * 0.6 }} showsVerticalScrollIndicator={false}>
         {summaryData.length > 0 ? (
           summaryData.map((item) => <SummaryListItem key={item.id} item={item} />)
         ) : (
-          <View className="flex-1 items-center justify-center p-12">
-            <Text className="text-xl text-gray-500 text-center">No hay productos procesados para mostrar</Text>
+          <View className="flex-1 items-center justify-center" style={{ padding: padding * 1.5 }}>
+            <Text className="text-gray-500 text-center" style={{ fontSize: emptyStateFontSize }}>
+              No hay productos procesados para mostrar
+            </Text>
           </View>
         )}
       </ScrollView>
 
       {/* Summary Footer */}
       {summaryData.length > 0 && (
-        <View className="p-6 bg-green-50 border-t border-green-200">
-          <View className="flex-row justify-between items-center mb-4">
-            <Text className="text-lg font-bold text-green-700">Total de productos procesados:</Text>
-            <Text className="text-2xl font-bold text-green-600">{summaryData.length}</Text>
+        <View className="bg-green-50 border-t border-green-200" style={{ padding }}>
+          <View className="flex-row justify-between items-center" style={{ marginBottom }}>
+            <Text className="text-green-700 font-bold" style={{ fontSize: summaryFontSize }}>
+              Total de productos procesados:
+            </Text>
+            <Text className="text-green-600 font-bold" style={{ fontSize: summaryCountFontSize }}>
+              {summaryData.length}
+            </Text>
           </View>
 
           <PrimaryButton

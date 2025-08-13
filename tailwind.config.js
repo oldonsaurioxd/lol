@@ -37,5 +37,6 @@ module.exports = {
     },
   },
   plugins: [],
+  darkMode: 'class', // Enable dark mode support
 }
 

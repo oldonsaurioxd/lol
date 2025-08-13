@@ -1,6 +1,6 @@
 "use client"
 
-import { View } from "react-native"
+import { View, Dimensions } from "react-native"
 import { ClipboardList, Package } from "lucide-react-native"
 import { useRouter } from "expo-router"
 import { MainLayout } from "../../components/layout/MainLayout"
@@ -12,6 +12,12 @@ import { PageTitleWithLogo } from "../../components/headers/PageTitleWithLogo"
 export default function SacarProductoPage() {
   const router = useRouter()
   const { logout } = useAuthStore()
+  const { width, height } = Dimensions.get("window")
+
+  // Reduced spacing for better fit
+  const contentPadding = width * 0.04 // Reduced from 0.05
+  const itemSpacing = width * 0.04 // Reduced from 0.06
+  const maxWidth = width * 0.85 // Increased from 0.8
 
   const handleGoBack = () => {
     router.push(routes.MAIN_MENU)
@@ -48,12 +54,12 @@ export default function SacarProductoPage() {
       onSearchPress={handleSearch}
     >
       {/* Header with title and logo */}
-      <PageTitleWithLogo title="SACAR PRODUCTO DE BODEGA" />
+      <PageTitleWithLogo title="SACAR PRODUCTO DE BODEGA" logoSize="small" />
 
       {/* Content with equal-sized bento boxes */}
-      <View className="flex-1 items-center justify-center p-8">
-        <View className="w-full max-w-4xl">
-          <View className="flex-row justify-center space-x-12">
+      <View className="flex-1 items-center justify-center" style={{ padding: contentPadding }}>
+        <View style={{ width: "100%", maxWidth }}>
+          <View className="flex-row justify-center" style={{ gap: itemSpacing }}>
             <View className="flex-1">
               <MenuOptionItem
                 title="Trabajar Orden De Aplicación"

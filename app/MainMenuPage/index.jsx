@@ -1,6 +1,6 @@
 "use client"
 
-import { View } from "react-native"
+import { View, Dimensions } from "react-native"
 import { Package, RotateCcw, ArrowRightLeft } from "lucide-react-native"
 import { useRouter } from "expo-router"
 import { MainLayout } from "../../components/layout/MainLayout"
@@ -12,6 +12,12 @@ import { routes } from "../../constants/routes"
 export default function MainMenuPage() {
   const router = useRouter()
   const { logout } = useAuthStore()
+  const { width, height } = Dimensions.get("window")
+
+  // Reduced spacing for better fit
+  const contentPadding = width * 0.04 // Reduced from 0.05
+  const itemSpacing = width * 0.03 // Reduced from 0.04
+  const maxWidth = width * 0.95 // Increased from 0.9
 
   const handleLogout = () => {
     logout()
@@ -37,11 +43,12 @@ export default function MainMenuPage() {
   return (
     <MainLayout showLogoutButton={true} onLogoutPress={handleLogout} onSearchPress={handleSearch}>
       {/* Title with Logo */}
-      <PageTitleWithLogo title="MENÚ PRINCIPAL" />
+      <PageTitleWithLogo title="MENÚ PRINCIPAL" logoSize="small" />
 
-      <View className="flex-1 items-center justify-center p-8">
-        <View className="w-full max-w-6xl">
-          <View className="flex-row justify-center space-x-8">
+      {/* Content centered with equal-sized bento boxes */}
+      <View className="flex-1 items-center justify-center" style={{ padding: contentPadding }}>
+        <View style={{ width: "100%", maxWidth }}>
+          <View className="flex-row justify-center" style={{ gap: itemSpacing }}>
             <View className="flex-1">
               <MenuOptionItem
                 title="Sacar Producto De Bodega"
