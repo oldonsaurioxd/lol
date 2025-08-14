@@ -6,6 +6,8 @@ export const useProductSearchStore = create((set, get) => ({
   containerInfo: null,
   isScanning: false,
   isLoadingProduct: false,
+  searchResults: [],
+  searchTerm: "",
 
   // Actions
   setProductCode: (code) => set({ productCode: code }),
@@ -13,5 +15,19 @@ export const useProductSearchStore = create((set, get) => ({
   setContainerInfo: (containerInfo) => set({ containerInfo }),
   setIsScanning: (isScanning) => set({ isScanning }),
   setIsLoadingProduct: (isLoadingProduct) => set({ isLoadingProduct }),
-  clearSearch: () => set({ productCode: "", selectedProduct: null, containerInfo: null }),
+  setSearchResults: (results) => set({ searchResults: results }),
+  setSearchTerm: (term) => set({ searchTerm: term }),
+  
+  clearSearch: () => set({ 
+    productCode: "", 
+    selectedProduct: null, 
+    containerInfo: null,
+    searchResults: [],
+    searchTerm: ""
+  }),
+  
+  clearScanning: () => set({ 
+    isScanning: false,
+    isLoadingProduct: false 
+  }),
 }))

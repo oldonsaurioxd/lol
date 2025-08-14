@@ -62,7 +62,7 @@ export default function LoginPage() {
   }
 
   const handleSearch = () => {
-    console.log("Search product...")
+    router.push(routes.CONSULT_SCAN)
   }
 
   const contentPadding = width * 0.05

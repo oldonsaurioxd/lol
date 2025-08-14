@@ -59,3 +59,17 @@ export const createMovement = (id, type, quantity, date, operator, warehouse, or
   warehouse,
   orderId,
 })
+
+// Container information structure
+export const createContainerInfo = (containerId, amount, containerType, unit) => ({
+  containerId,
+  amount,
+  containerType,
+  unit,
+})
+
+// Scanned data structure
+export const createScannedData = (productCode, containerId = null) => ({
+  productCode,
+  containerId,
+})

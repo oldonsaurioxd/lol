@@ -9,7 +9,7 @@ import { ManualCodeInputModal } from "../../../components/modals/ManualCodeInput
 import { DeveloperButton } from "../../../components/buttons/DeveloperButton"
 import { PrimaryButton } from "../../../components/PrimaryButton"
 import { useProductSearchStore } from "../../../presentation/products/context/useProductSearchStore"
-import { useProductCodeMutation } from "../../../presentation/products/useProductSearchQueries"
+import { useProductCodeMutation, useScanProductMutation } from "../../../presentation/products/useProductSearchQueries"
 import { routes } from "../../../constants/routes"
 import { PageTitle } from "../../../components/headers/PageTitle"
 
@@ -25,6 +25,7 @@ export default function ConsultScanPage() {
 
   const { isLoadingProduct, clearSearch } = useProductSearchStore()
   const productCodeMutation = useProductCodeMutation()
+  const scanProductMutation = useScanProductMutation()
 
   // Fully responsive sizing for all screen sizes
   const isSmallScreen = width < 768
@@ -33,13 +34,13 @@ export default function ConsultScanPage() {
 
   // Responsive modal dimensions
   const getModalWidth = () => {
-    if (isSmallScreen) return width * 0.9 // 90% on small screens
-    if (isMediumScreen) return width * 0.6 // 60% on medium screens
-    return Math.min(width * 0.45, 500) // Max 500px on large screens
+    if (isSmallScreen) return width * 0.9
+    if (isMediumScreen) return width * 0.6
+    return Math.min(width * 0.45, 500)
   }
 
   const getModalMaxHeight = () => {
-    return height * 0.8 // Never exceed 80% of screen height
+    return height * 0.8
   }
 
   // Calculate responsive sizes
@@ -128,15 +129,37 @@ export default function ConsultScanPage() {
     )
   }
 
-  // Developer button to simulate scan (remove in production)
+  // TODO: Remove in production - Developer button to simulate scan
   const handleDeveloperScan = () => {
-    const mockCodes = ["1", "2", "3"] // Numeric IDs
-    const mockContainers = ["CNT-001", "CNT-002", "CNT-003"]
+    setIsListening(false)
+    
+    scanProductMutation.mutate(undefined, {
+      onSuccess: (response) => {
+        if (response.success && response.data) {
+          const { productCode, containerId } = response.data
+          handleScannedCode(productCode, containerId)
+        } else {
+          setErrorMessage("Error en el escaneo simulado")
+          setShowError(true)
+          setIsListening(true)
+        }
+      },
+      onError: (error) => {
+        console.error("Scan simulation error:", error)
+        setErrorMessage("Error en el escaneo")
+        setShowError(true)
+        setIsListening(true)
+      }
+    })
+  }
 
-    const randomCode = mockCodes[Math.floor(Math.random() * mockCodes.length)]
-    const randomContainer = mockContainers[Math.floor(Math.random() * mockContainers.length)]
-
-    handleScannedCode(randomCode, randomContainer)
+  // TODO: Implement real QR/Barcode scanning
+  // This should be called when the actual scanner detects a code
+  const handleRealScan = (scannedData) => {
+    // Expected scannedData format: { productCode: string, containerId?: string }
+    if (scannedData && scannedData.productCode) {
+      handleScannedCode(scannedData.productCode, scannedData.containerId)
+    }
   }
 
   return (
@@ -151,7 +174,7 @@ export default function ConsultScanPage() {
             </Text>
           </TouchableOpacity>
 
-          {/* Small developer button in header */}
+          {/* TODO: Remove in production */}
           <DeveloperButton title="DEV SCAN" onPress={handleDeveloperScan} disabled={!isListening} />
         </View>
         <PageTitle title="CONSULTAR PRODUCTO" subtitle="Escanea el código del producto" />
@@ -234,17 +257,15 @@ export default function ConsultScanPage() {
         presentationStyle="pageSheet"
         onRequestClose={() => setShowError(false)}
       >
-        {/* Full screen darker background */}
         <View
           style={{
             flex: 1,
-            backgroundColor: "rgba(0,0,0,0.8)", // Darker background
+            backgroundColor: "rgba(0,0,0,0.8)",
             justifyContent: "center",
             alignItems: "center",
             padding: modalPadding,
           }}
         >
-          {/* Responsive centered modal content */}
           <View
             className="bg-white shadow-2xl"
             style={{
