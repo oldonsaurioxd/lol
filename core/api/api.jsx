@@ -1,77 +1,70 @@
-// Core API configuration
-const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || "https://testendpoint.com/api"
+const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || "http://localhost:8080/api"
 
-export class ApiClient {
-  constructor(baseURL = API_BASE_URL) {
+class ApiClient {
+  constructor(baseURL) {
     this.baseURL = baseURL
   }
 
   async request(endpoint, options = {}) {
-    try {
-      // Add authentication token to headers if user is logged in
-      const authToken = null // Get from storage: await AsyncStorage.getItem('authToken')
-      
-      const headers = {
+    const url = `${this.baseURL}${endpoint}`
+    const config = {
+      headers: {
         "Content-Type": "application/json",
         ...options.headers,
+      },
+      ...options,
+    }
+
+    try {
+      const response = await fetch(url, config)
+
+      // Parse response body first
+      let responseData
+      try {
+        responseData = await response.json()
+      } catch {
+        responseData = { message: await response.text() }
       }
-
-      // Add authorization header if token exists
-      if (authToken) {
-        headers.Authorization = `Bearer ${authToken}`
-      }
-
-      const response = await fetch(`${this.baseURL}${endpoint}`, {
-        headers,
-        ...options,
-      })
-
-      const data = await response.json()
 
       if (!response.ok) {
-        return {
-          success: false,
-          error: data.message || data.error || "Request failed",
-          statusCode: response.status
-        }
+        // Create a more descriptive error message
+        const errorMessage = responseData?.error || responseData?.message || response.statusText
+        throw new Error(`HTTP ${response.status}: ${errorMessage}`)
       }
 
-      return {
-        success: true,
-        data,
-        statusCode: response.status
-      }
+      return { data: responseData }
     } catch (error) {
-      console.error("API Request Error:", error)
-      return {
-        success: false,
-        error: error instanceof Error ? error.message : "Network error",
-        statusCode: 0
+      // Handle network errors
+      if (error.name === "TypeError" || error.message.includes("fetch")) {
+        throw new Error("Error de conexión - Verifique su conexión a internet")
       }
+      throw error
     }
   }
 
-  async get(endpoint) {
-    return this.request(endpoint, { method: "GET" })
+  async get(endpoint, options = {}) {
+    return this.request(endpoint, { ...options, method: "GET" })
   }
 
-  async post(endpoint, body) {
+  async post(endpoint, data, options = {}) {
     return this.request(endpoint, {
+      ...options,
       method: "POST",
-      body: JSON.stringify(body),
+      body: JSON.stringify(data),
     })
   }
 
-  async put(endpoint, body) {
+  async put(endpoint, data, options = {}) {
     return this.request(endpoint, {
+      ...options,
       method: "PUT",
-      body: JSON.stringify(body),
+      body: JSON.stringify(data),
     })
   }
 
-  async delete(endpoint) {
-    return this.request(endpoint, { method: "DELETE" })
+  async delete(endpoint, options = {}) {
+    return this.request(endpoint, { ...options, method: "DELETE" })
   }
 }
 
-export const apiClient = new ApiClient()
+export const apiClient = new ApiClient(API_BASE_URL)

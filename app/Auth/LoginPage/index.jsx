@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { View, TouchableOpacity, Dimensions, Text } from "react-native"
-import { Lock, QrCode } from "lucide-react-native"
+import { Lock, QrCode, AlertCircle } from "lucide-react-native"
 import { useRouter } from "expo-router"
 import { MainLayout } from "../../../components/layout/MainLayout"
 import { PageTitleWithLogo } from "../../../components/headers/PageTitleWithLogo"
@@ -28,12 +28,13 @@ export default function LoginPage() {
     setSelectedUser(user)
     setShowNumericPad(true)
     setLoginError("")
+    clearPassword()
   }
 
   const handlePasswordComplete = () => {
     if (selectedUser && password.length === 6) {
       setLoginError("")
-      
+
       loginMutation.mutate(
         { userId: selectedUser.id, password },
         {
@@ -41,13 +42,18 @@ export default function LoginPage() {
             if (response.success) {
               router.push(routes.MAIN_MENU)
             } else {
-              setLoginError(response.error || "Error de autenticación")
+              // Handle authentication failure
+              setLoginError(response.error || "Contraseña incorrecta")
+              clearPassword()
+              setShowNumericPad(false)
             }
           },
           onError: (error) => {
             setLoginError("Error de conexión. Intente nuevamente.")
+            clearPassword()
+            setShowNumericPad(false)
             console.error("Login error:", error)
-          }
+          },
         },
       )
     }
@@ -62,7 +68,13 @@ export default function LoginPage() {
   }
 
   const handleSearch = () => {
-    router.push(routes.CONSULT_SCAN)
+    console.log("Search product...")
+  }
+
+  const handleCloseNumericPad = () => {
+    setShowNumericPad(false)
+    clearPassword()
+    setLoginError("")
   }
 
   const contentPadding = width * 0.05
@@ -71,6 +83,8 @@ export default function LoginPage() {
   const iconSize = minDimension * 0.035
   const dotSize = minDimension * 0.018
   const passwordPadding = minDimension * 0.025
+  const errorIconSize = minDimension * 0.03
+  const errorFontSize = minDimension * 0.025
 
   return (
     <MainLayout onLogoutPress={handleLogout} onSearchPress={handleSearch}>
@@ -106,8 +120,9 @@ export default function LoginPage() {
         </TouchableOpacity>
 
         {loginError && (
-          <View className="w-full bg-red-50 border border-red-200 rounded-2xl p-4 mb-4">
-            <Text className="text-red-700 text-center" style={{ fontSize: minDimension * 0.025 }}>
+          <View className="w-full bg-red-50 border border-red-200 rounded-2xl flex-row items-center p-4 mb-4">
+            <AlertCircle size={errorIconSize} color="#ef4444" />
+            <Text className="text-red-700 ml-3 flex-1" style={{ fontSize: errorFontSize }}>
               {loginError}
             </Text>
           </View>
@@ -137,14 +152,11 @@ export default function LoginPage() {
       <NumericPadModal
         visible={showNumericPad}
         password={password}
-        onClose={() => {
-          setShowNumericPad(false)
-          clearPassword()
-          setLoginError("")
-        }}
+        onClose={handleCloseNumericPad}
         onPasswordChange={setPassword}
         onComplete={handlePasswordComplete}
         loading={loginMutation.isPending}
+        error={loginError}
       />
     </MainLayout>
   )
