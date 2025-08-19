@@ -63,14 +63,6 @@ export default function LoginPage() {
     router.push(routes.LOGIN_QR)
   }
 
-  const handleLogout = () => {
-    console.log("Shutting down device...")
-  }
-
-  const handleSearch = () => {
-    console.log("Search product...")
-  }
-
   const handleCloseNumericPad = () => {
     setShowNumericPad(false)
     clearPassword()
@@ -87,7 +79,7 @@ export default function LoginPage() {
   const errorFontSize = minDimension * 0.025
 
   return (
-    <MainLayout onLogoutPress={handleLogout} onSearchPress={handleSearch}>
+    <MainLayout>
       <PageTitleWithLogo title="INICIAR SESIÓN" logoSize="large" />
 
       <View className="flex-1 items-center justify-center" style={{ padding: contentPadding }}>

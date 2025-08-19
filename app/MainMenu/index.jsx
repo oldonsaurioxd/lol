@@ -19,11 +19,6 @@ export default function MainMenuPage() {
   const itemSpacing = width * 0.03 // Reduced from 0.04
   const maxWidth = width * 0.95 // Increased from 0.9
 
-  const handleLogout = () => {
-    logout()
-    router.push(routes.LOGIN)
-  }
-
   const handleSearch = () => {
     router.push(routes.CONSULT_SCAN)
   }
@@ -41,7 +36,7 @@ export default function MainMenuPage() {
   }
 
   return (
-    <MainLayout showLogoutButton={true} onLogoutPress={handleLogout} onSearchPress={handleSearch}>
+    <MainLayout showLogoutButton={true} onSearchPress={handleSearch}>
       {/* Title with Logo */}
       <PageTitleWithLogo title="MENÚ PRINCIPAL" logoSize="small" />
 

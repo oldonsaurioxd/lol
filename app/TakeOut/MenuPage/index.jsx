@@ -23,11 +23,6 @@ export default function TakeOutMenuPage() {
     router.push(routes.MAIN_MENU)
   }
 
-  const handleLogout = () => {
-    logout()
-    router.push(routes.LOGIN)
-  }
-
   const handleSync = () => {
     console.log("Syncing data...")
   }
@@ -50,7 +45,6 @@ export default function TakeOutMenuPage() {
       showSyncButton={true}
       onBackPress={handleGoBack}
       onSyncPress={handleSync}
-      onLogoutPress={handleLogout}
       onSearchPress={handleSearch}
     >
       {/* Header with title and logo */}

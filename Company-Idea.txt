@@ -1,0 +1,55 @@
+============================================================
+MULTI-COMPANY LOGIN ARCHITECTURE
+============================================================
+
+1. COMPANY SELECTION (ONE-TIME)
+------------------------------------------------------------
+- On first app launch:
+  - User enters or selects a company code.
+  - App requests company info and user list from backend.
+  - Company ID/code is stored locally (AsyncStorage or secure storage).
+  - Local DB is initialized for that company.
+
+2. USER LOGIN
+------------------------------------------------------------
+- App shows dropdown of users for the selected company.
+- User selects their name and enters password.
+- Login request sent to backend with:
+  - company_code
+  - username
+  - password
+- Backend responds with authentication token (JWT/session) including:
+  - company_id
+  - user_id
+- Token stored locally for API requests.
+
+3. DEVICE COMPANY CONTEXT
+------------------------------------------------------------
+- Device remembers the selected company.
+- On app restart:
+  - Company selection skipped.
+  - User dropdown shown for the cached company.
+- All API calls include token -> backend knows company and user.
+
+4. LOGOUT / SWITCH COMPANY
+------------------------------------------------------------
+- Logging out of company is optional and uncommon.
+- On logout:
+  - Clear local DB.
+  - Remove stored company ID/code.
+  - Require new company selection and full sync for next login.
+
+5. DATABASE CONSIDERATIONS
+------------------------------------------------------------
+- Each device is bound to one company at a time.
+- Local DB contains shared warehouse data for that company.
+- User switching within the same company does NOT reset DB.
+- Company switching requires DB reset and full data sync.
+
+6. API DESIGN (EXAMPLES)
+------------------------------------------------------------
+- GET /auth/company/{code} -> returns company info + user list
+- POST /auth/login -> login with { company_code, username, password }
+- Response includes token, company_id, user_id
+
+============================================================

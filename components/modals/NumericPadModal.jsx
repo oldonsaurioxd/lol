@@ -1,7 +1,7 @@
 import { View, Text, TouchableOpacity, Modal, Dimensions } from "react-native"
-import { X } from "lucide-react-native"
+import { X, AlertCircle } from "lucide-react-native"
 
-export const NumericPadModal = ({ visible, password, onClose, onPasswordChange, onComplete, loading }) => {
+export const NumericPadModal = ({ visible, password, onClose, onPasswordChange, onComplete, loading, error }) => {
   const { width, height } = Dimensions.get("window")
   const minDimension = Math.min(width, height)
 
@@ -19,23 +19,25 @@ export const NumericPadModal = ({ visible, password, onClose, onPasswordChange, 
 
   // Responsive modal dimensions
   const getModalWidth = () => {
-    if (isSmallScreen) return width * 0.95 // 95% on small screens
-    if (isMediumScreen) return width * 0.6 // 60% on medium screens
-    return Math.min(width * 0.4, 500) // Max 500px on large screens
+    if (isSmallScreen) return width * 0.95
+    if (isMediumScreen) return width * 0.6
+    return Math.min(width * 0.4, 500)
   }
 
   const getModalMaxHeight = () => {
-    return height * 0.85 // Never exceed 85% of screen height
+    return height * 0.85
   }
 
   // Responsive font sizes
   const titleFontSize = isSmallScreen ? minDimension * 0.04 : Math.min(minDimension * 0.032, 26)
   const buttonFontSize = isSmallScreen ? minDimension * 0.05 : Math.min(minDimension * 0.04, 32)
   const dotSize = isSmallScreen ? minDimension * 0.025 : Math.min(minDimension * 0.02, 16)
+  const errorFontSize = isSmallScreen ? minDimension * 0.028 : Math.min(minDimension * 0.022, 18)
 
   // Responsive spacing and sizes
   const padding = isSmallScreen ? minDimension * 0.03 : Math.min(minDimension * 0.025, 20)
   const iconSize = isSmallScreen ? minDimension * 0.04 : Math.min(minDimension * 0.032, 26)
+  const errorIconSize = isSmallScreen ? minDimension * 0.035 : Math.min(minDimension * 0.028, 22)
   const buttonSize = isSmallScreen ? minDimension * 0.12 : Math.min(minDimension * 0.08, 80)
   const spacing = isSmallScreen ? minDimension * 0.02 : Math.min(minDimension * 0.015, 12)
   const marginBottom = isSmallScreen ? height * 0.025 : Math.min(height * 0.02, 16)
@@ -60,7 +62,7 @@ export const NumericPadModal = ({ visible, password, onClose, onPasswordChange, 
       <View
         style={{
           flex: 1,
-          backgroundColor: "rgba(0,0,0,0.8)", // Darker background
+          backgroundColor: "rgba(0,0,0,0.8)",
           justifyContent: "center",
           alignItems: "center",
           padding: padding,
@@ -101,6 +103,25 @@ export const NumericPadModal = ({ visible, password, onClose, onPasswordChange, 
               <X size={iconSize} color="#6b7280" />
             </TouchableOpacity>
           </View>
+
+          {/* Error message */}
+          {error && (
+            <View
+              className="bg-red-50 border border-red-200 rounded-xl flex-row items-center p-3"
+              style={{ marginBottom: marginBottom * 1.5 }}
+            >
+              <AlertCircle size={errorIconSize} color="#ef4444" />
+              <Text
+                className="text-red-700 ml-2 flex-1"
+                style={{
+                  fontSize: errorFontSize,
+                  lineHeight: errorFontSize * 1.3,
+                }}
+              >
+                {error}
+              </Text>
+            </View>
+          )}
 
           {/* Password dots display */}
           <View className="flex-row justify-center" style={{ marginBottom: marginBottom * 2 }}>
@@ -157,6 +178,14 @@ export const NumericPadModal = ({ visible, password, onClose, onPasswordChange, 
 
           {loading && (
             <View className="items-center" style={{ paddingVertical: marginBottom }}>
+              <View
+                className="border-4 border-green-500 border-t-transparent rounded-full animate-spin"
+                style={{
+                  width: minDimension * 0.06,
+                  height: minDimension * 0.06,
+                  marginBottom: marginBottom * 0.5,
+                }}
+              />
               <Text
                 className="text-gray-600"
                 style={{

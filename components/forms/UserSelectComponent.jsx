@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useMemo } from "react"
+import { useState } from "react"
 import { View, Text, TouchableOpacity, Dimensions } from "react-native"
 import { User, ChevronDown } from "lucide-react-native"
 import { UserSelectModal } from "../modals/UserSelectModal"
@@ -11,20 +11,23 @@ export const UserSelectComponent = ({ onUserSelect }) => {
   const [showModal, setShowModal] = useState(false)
   const { selectedUser } = useAuthStore()
 
-  const { data: users = [], isLoading, error, refetch, isRefetching, isError } = useUsersQuery(showModal)
+  const {
+    data: users = [],
+    isLoading: usersLoading,
+    error: usersError,
+    refetch: refetchUsers,
+    isRefetching,
+    isError,
+  } = useUsersQuery(showModal)
 
-  // Memoize responsive calculations
-  const dimensions = useMemo(() => {
-    const { width, height } = Dimensions.get("window")
-    const minDimension = Math.min(width, height)
+  const { width, height } = Dimensions.get("window")
+  const minDimension = Math.min(width, height)
 
-    return {
-      iconSize: minDimension * 0.035,
-      fontSize: minDimension * 0.032,
-      padding: minDimension * 0.025,
-      marginBottom: height * 0.03,
-    }
-  }, [])
+  // Calculate responsive sizes
+  const iconSize = minDimension * 0.035
+  const fontSize = minDimension * 0.032
+  const padding = minDimension * 0.025
+  const marginBottom = height * 0.03
 
   const handleOpenModal = () => {
     console.log("📱 Opening user modal")
@@ -37,29 +40,27 @@ export const UserSelectComponent = ({ onUserSelect }) => {
   }
 
   const handleUserSelect = (user) => {
-    console.log("✅ User selected:", user.name)
+    console.log("👤 User selected:", user.name)
     onUserSelect(user)
     handleCloseModal()
   }
 
   const handleRetry = () => {
-    console.log("🔄 Manual retry requested")
-    refetch()
+    console.log("🔄 Retrying user fetch")
+    refetchUsers()
   }
 
-  // Memoize modal props to prevent unnecessary re-renders
-  const modalProps = useMemo(
-    () => ({
-      visible: showModal,
-      users,
-      loading: isLoading || isRefetching,
-      error: isError ? error?.message || "Error de conexión" : null,
-      onClose: handleCloseModal,
-      onUserSelect: handleUserSelect,
-      onRetry: handleRetry,
-    }),
-    [showModal, users, isLoading, isRefetching, isError, error],
-  )
+  // Determine if we have an error state
+  const hasError = isError || usersError
+  const errorMessage = usersError?.message || "Error de conexión"
+
+  console.log("UserSelectComponent state:", {
+    usersLoading,
+    isRefetching,
+    hasError,
+    errorMessage,
+    usersCount: users?.length || 0,
+  })
 
   return (
     <>
@@ -67,20 +68,28 @@ export const UserSelectComponent = ({ onUserSelect }) => {
         onPress={handleOpenModal}
         className="w-full bg-white border-2 border-gray-300 rounded-2xl flex-row items-center justify-between"
         style={{
-          padding: dimensions.padding,
-          marginBottom: dimensions.marginBottom,
+          padding,
+          marginBottom,
         }}
       >
         <View className="flex-row items-center flex-1">
-          <User size={dimensions.iconSize} color="#6b7280" />
-          <Text className="text-gray-700 ml-4" style={{ fontSize: dimensions.fontSize }}>
+          <User size={iconSize} color="#6b7280" />
+          <Text className="text-gray-700 ml-4" style={{ fontSize }}>
             {selectedUser ? selectedUser.name : "Seleccionar Usuario"}
           </Text>
         </View>
-        <ChevronDown size={dimensions.iconSize} color="#6b7280" />
+        <ChevronDown size={iconSize} color="#6b7280" />
       </TouchableOpacity>
 
-      <UserSelectModal {...modalProps} />
+      <UserSelectModal
+        visible={showModal}
+        users={users || []}
+        onClose={handleCloseModal}
+        onUserSelect={handleUserSelect}
+        loading={usersLoading || isRefetching}
+        error={hasError ? errorMessage : null}
+        onRetry={handleRetry}
+      />
     </>
   )
 }

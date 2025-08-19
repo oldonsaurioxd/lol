@@ -1,0 +1,70 @@
+1. DATA STORAGE
+------------------------------------------------------------
+- Single local database per device/warehouse.
+- Entities:
+  - Products (id, name, unit, metadata)
+  - Containers (id, product_id, qr_code, capacity, 
+    current_amount, last_updated_at)
+  - Jobs (id, type, planned_date, planned_amount, status)
+  - Transactions (id, type: take/return/transfer, container_id,
+    amount, job_id?, created_by_user_id, status, created_at,
+    last_synced_at)
+  - Warehouses (id, name, location)
+
+2. INITIAL SYNC
+------------------------------------------------------------
+- On first login with internet:
+  - Fetch all products, containers, warehouses, jobs.
+  - Store in local DB.
+- Local DB becomes source of truth for all reads.
+
+3. MULTI-USER HANDLING
+------------------------------------------------------------
+- Multiple operators can log in on the same device.
+- Database is shared between users (no partitioning, 
+  no reset at login).
+- Each transaction stores created_by_user_id for accountability.
+- All users see the same warehouse state.
+
+4. OPERATIONS OFFLINE
+------------------------------------------------------------
+- Scan QR -> resolve product/container from local DB.
+- Take / Return / Transfer -> create Transaction with 
+  status=pending_sync.
+- Local stock updated optimistically.
+- No conflict risk (single warehouse device).
+
+5. SYNC LOGIC
+------------------------------------------------------------
+- Push phase: upload all pending_sync transactions.
+- Pull phase: request updates changed since last_sync_timestamp.
+- Merge into local DB.
+- Run sync on:
+  - App launch
+  - Connection restored (NetInfo)
+  - Periodic task (every 2h with expo-background-fetch)
+  - Manual trigger via Sync button
+
+6. SYNC BUTTON
+------------------------------------------------------------
+- Manual trigger of push + pull cycle.
+- Syncs entire warehouse dataset, not per-user data.
+- Does not re-fetch entire DB unless user explicitly
+  requests a full refresh.
+
+7. INCREMENTAL UPDATES
+------------------------------------------------------------
+- Use last_updated_at fields to request only changed records.
+- Reduces network load.
+- If QR scanned for unknown product -> fetch on-demand from 
+  server and cache locally.
+
+8. CONFLICT RESOLUTION
+------------------------------------------------------------
+- Not required (single warehouse handler device).
+- Server remains final source of truth.
+
+9. ERROR HANDLING
+------------------------------------------------------------
+- Failed sync attempts retry automatically.
+- Transactions remain in local DB until confirmed by server.

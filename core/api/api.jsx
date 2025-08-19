@@ -1,4 +1,4 @@
-const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || "http://localhost:8080/api"
+const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:8080/api"
 
 class ApiClient {
   constructor(baseURL) {
@@ -16,29 +16,32 @@ class ApiClient {
     }
 
     try {
+      console.log(`🌐 ${config.method || "GET"} ${url}`)
       const response = await fetch(url, config)
+      const data = await response.json()
 
-      // Parse response body first
-      let responseData
-      try {
-        responseData = await response.json()
-      } catch {
-        responseData = { message: await response.text() }
+      if (response.ok) {
+        console.log(`✅ ${config.method || "GET"} ${url} - Success`)
+        return {
+          success: true,
+          data,
+          status: response.status,
+        }
+      } else {
+        console.log(`❌ ${config.method || "GET"} ${url} - Error:`, data)
+        return {
+          success: false,
+          error: data.error || data.message || "Request failed",
+          status: response.status,
+        }
       }
-
-      if (!response.ok) {
-        // Create a more descriptive error message
-        const errorMessage = responseData?.error || responseData?.message || response.statusText
-        throw new Error(`HTTP ${response.status}: ${errorMessage}`)
-      }
-
-      return { data: responseData }
     } catch (error) {
-      // Handle network errors
-      if (error.name === "TypeError" || error.message.includes("fetch")) {
-        throw new Error("Error de conexión - Verifique su conexión a internet")
+      console.log(`❌ ${config.method || "GET"} ${url} - Network Error:`, error.message)
+      return {
+        success: false,
+        error: error.message || "Network error",
+        status: 0,
       }
-      throw error
     }
   }
 

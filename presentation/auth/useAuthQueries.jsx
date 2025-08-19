@@ -2,25 +2,30 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import { getUsers, authenticateUser, logoutUser } from "../../core/auth/actions/auth-actions"
 import { useAuthStore } from "./context/useAuthStore"
 
-export const useUsersQuery = (enabled = true) => {
+export const useUsersQuery = (enabled = false) => {
   return useQuery({
     queryKey: ["users"],
     queryFn: async () => {
+      console.log("🌐 Fetching users...")
       const result = await getUsers()
+
       if (result.success) {
-        return result.data
+        console.log("✅ Users fetched successfully:", result.data?.length || 0)
+        return result.data || []
+      } else {
+        console.log("❌ getUsers error:", result.error)
+        throw new Error(result.error || "Error de conexión")
       }
-      throw new Error(result.error || "Failed to load users")
     },
+    enabled,
     retry: (failureCount, error) => {
-      console.log(`🔄 Retry ${failureCount + 1}/3: ${error?.message}`)
-      return failureCount < 2
+      const shouldRetry = failureCount < 2 && error?.message?.includes("conexión")
+      console.log(`🔄 Retry ${failureCount + 1}/3:`, shouldRetry ? "YES" : "NO")
+      return shouldRetry
     },
     retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
-    enabled,
-    refetchOnWindowFocus: false,
-    refetchOnMount: false,
-    staleTime: 5 * 60 * 1000,
+    staleTime: 5 * 60 * 1000, // 5 minutes
+    cacheTime: 10 * 60 * 1000, // 10 minutes
   })
 }
 

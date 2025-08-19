@@ -2,15 +2,23 @@ import { apiClient } from "../../api/api"
 
 export const getUsers = async () => {
   try {
-    console.log("🌐 Fetching users...")
+    console.log("🌐 API GET: /auth/users")
     const response = await apiClient.get("/auth/users")
-    console.log("✅ Users loaded:", response.data?.users?.length || 0)
-    return {
-      success: true,
-      data: response.data.users || [], // Fixed to match database structure
+
+    if (response.success) {
+      // Return users from response.data.users to match database structure
+      return {
+        success: true,
+        data: response.data.users || [], // Extract users array from response
+      }
+    } else {
+      return {
+        success: false,
+        error: response.error || "Error al obtener usuarios",
+      }
     }
   } catch (error) {
-    console.log("❌ Users fetch failed:", error.message)
+    console.log("❌ getUsers error:", error.message)
     return {
       success: false,
       error: error.message || "Error de conexión",
@@ -20,52 +28,86 @@ export const getUsers = async () => {
 
 export const authenticateUser = async ({ userId, password }) => {
   try {
-    console.log("🌐 Authenticating user...")
-    const response = await apiClient.post("/auth/login", { userId, password })
-    console.log("✅ Authentication successful")
-    return {
-      success: true,
-      data: response.data,
+    console.log("🌐 API POST: /auth/login")
+    const response = await apiClient.post("/auth/login", {
+      userId,
+      password,
+    })
+
+    if (response.success) {
+      return {
+        success: true,
+        data: response.data,
+      }
+    } else {
+      // Parse error message from response
+      let errorMessage = "Error de autenticación"
+
+      if (response.status === 401) {
+        errorMessage = "Contraseña incorrecta"
+      } else if (response.status === 404) {
+        errorMessage = "Usuario no encontrado"
+      } else if (response.status === 400) {
+        errorMessage = "Datos de login inválidos"
+      } else if (response.status === 500) {
+        errorMessage = "Error interno del servidor"
+      } else if (response.error) {
+        // Try to extract meaningful error from response
+        if (typeof response.error === "string") {
+          if (response.error.includes("Invalid password")) {
+            errorMessage = "Contraseña incorrecta"
+          } else if (response.error.includes("User not found")) {
+            errorMessage = "Usuario no encontrado"
+          } else {
+            errorMessage = response.error
+          }
+        }
+      }
+
+      return {
+        success: false,
+        error: errorMessage,
+      }
     }
   } catch (error) {
-    console.log("❌ Authentication failed:", error.message)
+    console.log("❌ authenticateUser error:", error.message)
 
-    // Parse and customize error messages
-    let customError = "Error de autenticación"
-
-    if (error.message.includes("401")) {
-      customError = "Contraseña incorrecta"
-    } else if (error.message.includes("404")) {
-      customError = "Usuario no encontrado"
-    } else if (error.message.includes("400")) {
-      customError = "Datos de login inválidos"
-    } else if (error.message.includes("500")) {
-      customError = "Error interno del servidor"
-    } else if (error.message.includes("conexión") || error.message.includes("fetch")) {
-      customError = "Error de conexión. Verifique su conexión a internet."
+    // Handle network errors
+    if (error.message.includes("Network") || error.message.includes("fetch")) {
+      return {
+        success: false,
+        error: "Error de conexión. Verifique su conexión a internet.",
+      }
     }
 
     return {
       success: false,
-      error: customError,
+      error: error.message || "Error de conexión",
     }
   }
 }
 
 export const logoutUser = async () => {
   try {
-    console.log("🌐 Logging out...")
+    console.log("🌐 API POST: /auth/logout")
     const response = await apiClient.post("/auth/logout")
-    console.log("✅ Logout successful")
-    return {
-      success: true,
-      data: response.data,
+
+    if (response.success) {
+      return {
+        success: true,
+        data: response.data,
+      }
+    } else {
+      return {
+        success: false,
+        error: response.error || "Error al cerrar sesión",
+      }
     }
   } catch (error) {
-    console.log("❌ Logout failed:", error.message)
+    console.log("❌ logoutUser error:", error.message)
     return {
       success: false,
-      error: error.message || "Error al cerrar sesión",
+      error: error.message || "Error de conexión",
     }
   }
 }

@@ -1,5 +1,10 @@
+"use client"
+
 import { SafeAreaView, StatusBar, View, TouchableOpacity, Text, Dimensions } from "react-native"
-import { ArrowLeft, RotateCcw, Power, Search } from "lucide-react-native"
+import { ArrowLeft, RotateCcw, Power, Search, LogOut } from "lucide-react-native"
+import { useRouter } from "expo-router"
+import { useAuthStore } from "../../presentation/auth/context/useAuthStore"
+import { routes } from "../../constants/routes"
 
 export const MainLayout = ({
   children,
@@ -10,9 +15,10 @@ export const MainLayout = ({
   showLogoutButton = false,
   onBackPress,
   onSyncPress,
-  onLogoutPress,
   onSearchPress,
 }) => {
+  const router = useRouter()
+  const { logout } = useAuthStore()
   const { width, height } = Dimensions.get("window")
   const minDimension = Math.min(width, height)
 
@@ -23,6 +29,29 @@ export const MainLayout = ({
   const borderPadding = Math.min(width * 0.008, height * 0.01) // Border padding
   const titleFontSize = minDimension * 0.035 // 3.5% for titles
   const subtitleFontSize = minDimension * 0.022 // 2.2% for subtitles
+
+  // Handle logout - logs out and goes to login
+  const handleLogout = () => {
+    console.log("🚪 Logging out user...")
+    logout()
+    router.push(routes.LOGIN)
+  }
+
+  // Handle power off - logs out and goes to power off screen
+  const handlePowerOff = () => {
+    console.log("🔌 Navigating to power off screen...")
+    router.push(routes.POWER_OFF)
+  }
+
+  // Handle search - goes to consult scan
+  const handleSearch = () => {
+    console.log("🔍 Navigating to product search...")
+    if (onSearchPress) {
+      onSearchPress()
+    } else {
+      router.push(routes.CONSULT_SCAN)
+    }
+  }
 
   return (
     <SafeAreaView className="flex-1 bg-green-500" style={{ padding: borderPadding }}>
@@ -55,8 +84,8 @@ export const MainLayout = ({
               </TouchableOpacity>
             )}
             {showLogoutButton && !showSyncButton && (
-              <TouchableOpacity onPress={onLogoutPress} className="flex-row items-center">
-                <Power size={iconSize} color="white" />
+              <TouchableOpacity onPress={handleLogout} className="flex-row items-center">
+                <LogOut size={iconSize} color="white" />
                 <Text className="text-white font-bold ml-2" style={{ fontSize }}>
                   CERRAR SESIÓN
                 </Text>
@@ -101,7 +130,7 @@ export const MainLayout = ({
         {/* Bottom buttons */}
         <View className="flex-row justify-between items-center" style={{ padding }}>
           {/* Bottom Left - Power button */}
-          <TouchableOpacity onPress={onLogoutPress} className="flex-row items-center">
+          <TouchableOpacity onPress={handlePowerOff} className="flex-row items-center">
             <Power size={iconSize} color="white" />
             <Text className="text-white font-bold ml-2" style={{ fontSize }}>
               APAGAR
@@ -109,7 +138,7 @@ export const MainLayout = ({
           </TouchableOpacity>
 
           {/* Bottom Right - Search button */}
-          <TouchableOpacity onPress={onSearchPress} className="flex-row items-center">
+          <TouchableOpacity onPress={handleSearch} className="flex-row items-center">
             <Search size={iconSize} color="white" />
             <Text className="text-white font-bold ml-2" style={{ fontSize }}>
               CONSULTAR PRODUCTO
