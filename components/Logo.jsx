@@ -6,7 +6,7 @@ export const Logo = ({ size = "medium", source }) => {
 
   const getSizeStyles = () => {
     let baseSize
-    let testing = 2.5
+    let testing = 4
     switch (size) {
       case "small":
         baseSize = minDimension * 0.08 * testing
@@ -29,7 +29,7 @@ export const Logo = ({ size = "medium", source }) => {
   }
 
   // Fallback placeholder
-  return <Image source="../assets/assets/ailow.png" style={getSizeStyles()} resizeMode="contain" />
+  return <Image source="../assets/assets/logos/Black-Text.png" style={getSizeStyles()} resizeMode="contain" />
     {/*
     <View className="bg-green-100 rounded-2xl items-center justify-center" style={getSizeStyles()}>
        Placeholder for logo 

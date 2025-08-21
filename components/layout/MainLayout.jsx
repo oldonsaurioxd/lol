@@ -5,6 +5,7 @@ import { ArrowLeft, RotateCcw, Power, Search, LogOut } from "lucide-react-native
 import { useRouter } from "expo-router"
 import { useAuthStore } from "../../presentation/auth/context/useAuthStore"
 import { routes } from "../../constants/routes"
+import { colors } from "../../constants/colors"
 
 export const MainLayout = ({
   children,
@@ -54,8 +55,8 @@ export const MainLayout = ({
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-green-500" style={{ padding: borderPadding }}>
-      <StatusBar barStyle="light-content" backgroundColor="#22c55e" />
+    <SafeAreaView className="flex-1" style={{ backgroundColor: colors.brand.green, padding: borderPadding }}>
+      <StatusBar barStyle="light-content" backgroundColor={colors.brand.green} />
 
       {/* Green border area with buttons */}
       <View className="flex-1">

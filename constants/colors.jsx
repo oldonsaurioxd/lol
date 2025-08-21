@@ -1,4 +1,11 @@
 export const colors = {
+  brand: {
+    green: "#84BD44",
+    whitishGrey: "#ECE7F3",
+    darkGreen: "#63773E",
+    blackGreen: "#3B3F35",
+  },
+
   primary: {
     50: "#f0fdf4",
     100: "#dcfce7",
