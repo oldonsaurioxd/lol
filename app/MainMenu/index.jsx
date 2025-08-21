@@ -35,7 +35,7 @@ export default function MainMenuPage() {
   return (
     <MainLayout showLogoutButton={true} showSearchButton={true}>
       {/* Title with Logo */}
-      <PageTitleWithLogo title="MENÚ PRINCIPAL" logoSize="small" />
+      <PageTitleWithLogo title="MENÚ PRINCIPAL" logoSize="medium" />
 
       {/* Content centered with equal-sized bento boxes */}
       <View className="flex-1 items-center justify-center" style={{ padding: contentPadding }}>

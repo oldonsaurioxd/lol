@@ -11,7 +11,7 @@ export default function RootLayout() {
   // Lock the screen orientation to portrait
   useEffect(() => {
     async function lockOrientation() {
-      await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE_LEFT);
+      await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE_RIGHT);
     }
     lockOrientation();
   }, []);

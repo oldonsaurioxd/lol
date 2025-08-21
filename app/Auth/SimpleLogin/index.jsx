@@ -7,7 +7,6 @@ import { useRouter } from "expo-router"
 import { MainLayout } from "../../../components/layout/MainLayout"
 import { PageTitleWithLogo } from "../../../components/headers/PageTitleWithLogo"
 import { PrimaryButton } from "../../../components/PrimaryButton"
-import { useAuthStore } from "../../../presentation/auth/context/useAuthStore"
 import { useLoginMutation } from "../../../presentation/auth/useAuthQueries"
 import { routes } from "../../../constants/routes"
 
@@ -50,7 +49,7 @@ export default function SimpleLoginPage() {
           }
         },
         onError: (error) => {
-          setLoginError("Error de conexión. Intente nuevamente.")
+          setLoginError(error.message || "Error de conexión. Intente nuevamente.")
           console.error("Login error:", error)
         },
       },
@@ -65,15 +64,15 @@ export default function SimpleLoginPage() {
     passwordInputRef.current?.focus()
   }
 
-  // Calculate responsive sizes exactly like main login
-  const contentPadding = width * 0.05
-  const inputMarginBottom = height * 0.03
-  const buttonSpacing = height * 0.02
-  const iconSize = minDimension * 0.035
-  const inputPadding = minDimension * 0.025
-  const errorIconSize = minDimension * 0.03
-  const errorFontSize = minDimension * 0.025
-  const errorBoxHeight = height * 0.08 // Fixed height for error box
+  // Calculate responsive sizes with maximum limits to prevent overflow
+  const contentPadding = Math.min(width * 0.04, 20)
+  const inputMarginBottom = Math.min(height * 0.025, 20)
+  const buttonSpacing = Math.min(height * 0.02, 16)
+  const iconSize = Math.min(minDimension * 0.03, 20)
+  const inputPadding = Math.min(minDimension * 0.02, 16)
+  const errorIconSize = Math.min(minDimension * 0.025, 18)
+  const errorFontSize = Math.min(minDimension * 0.02, 14)
+  const errorBoxHeight = Math.min(height * 0.06, 50) // Fixed height for error box
 
   return (
     <MainLayout showSearchButton={false}>
@@ -85,10 +84,11 @@ export default function SimpleLoginPage() {
           <TouchableOpacity
             onPress={focusUsernameInput}
             activeOpacity={0.7}
-            className="w-full border-2 rounded-2xl flex-row items-center bg-white border-gray-300"
+            className="w-full border-2 rounded-2xl flex-row items-center bg-white border-gray-400"
             style={{
               padding: inputPadding,
               marginBottom: inputMarginBottom,
+              maxWidth: width - 60, // Prevent overflow
             }}
           >
             <User size={iconSize} color="#6b7280" />
@@ -99,7 +99,7 @@ export default function SimpleLoginPage() {
               placeholder="Usuario o Email"
               placeholderTextColor="#9ca3af"
               className="flex-1 text-gray-800 ml-4"
-              style={{ minHeight: 40 }}
+              style={{ height: 35 }} // Fixed height
               autoCapitalize="none"
               autoCorrect={false}
               editable={!loginMutation.isPending}
@@ -110,10 +110,11 @@ export default function SimpleLoginPage() {
           <TouchableOpacity
             onPress={focusPasswordInput}
             activeOpacity={0.7}
-            className="w-full border-2 rounded-2xl flex-row items-center bg-white border-gray-300"
+            className="w-full border-2 rounded-2xl flex-row items-center bg-white border-gray-400"
             style={{
               padding: inputPadding,
               marginBottom: inputMarginBottom,
+              maxWidth: width - 60, // Prevent overflow
             }}
           >
             <Lock size={iconSize} color="#6b7280" />
@@ -124,7 +125,7 @@ export default function SimpleLoginPage() {
               placeholder="Contraseña"
               placeholderTextColor="#9ca3af"
               className="flex-1 text-gray-800 ml-4"
-              style={{ minHeight: 40 }}
+              style={{ height: 35 }} // Fixed height
               secureTextEntry={!showPassword}
               autoCapitalize="none"
               autoCorrect={false}
@@ -149,6 +150,7 @@ export default function SimpleLoginPage() {
               borderWidth: loginError ? 1 : 0,
               borderColor: loginError ? "#fecaca" : "transparent",
               padding: loginError ? 16 : 0,
+              maxWidth: width - 60, // Prevent overflow
             }}
           >
             {loginError && (
@@ -162,7 +164,7 @@ export default function SimpleLoginPage() {
           </View>
 
           {/* Login Button */}
-          <View className="w-full">
+          <View className="w-full" style={{ maxWidth: width - 60 }}>
             <PrimaryButton
               title="Ingresar"
               onPress={handleLogin}

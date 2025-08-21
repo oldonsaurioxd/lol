@@ -12,8 +12,9 @@ export const LogoutButton = () => {
   const { width, height } = Dimensions.get("window")
   const minDimension = Math.min(width, height)
 
-  const iconSize = minDimension * 0.025
-  const fontSize = minDimension * 0.018
+  // Calculate responsive sizes - Made bigger
+  const iconSize = minDimension * 0.04 // Increased from 0.025
+  const fontSize = minDimension * 0.025 // Increased from 0.018
 
   const handleLogout = () => {
     console.log("🚪 Logging out user...")
@@ -22,7 +23,7 @@ export const LogoutButton = () => {
   }
 
   return (
-    <TouchableOpacity onPress={handleLogout} className="flex-row items-center">
+    <TouchableOpacity onPress={handleLogout} className="flex-row items-center py-2">
       <LogOut size={iconSize} color="white" />
       <Text className="text-white font-bold ml-2" style={{ fontSize }}>
         CERRAR SESIÓN

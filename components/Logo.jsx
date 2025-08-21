@@ -6,7 +6,7 @@ export const Logo = ({ size = "medium", source }) => {
 
   const getSizeStyles = () => {
     let baseSize
-    let testing = 4
+    let testing = 3.9
     switch (size) {
       case "small":
         baseSize = minDimension * 0.08 * testing

@@ -1,113 +1,104 @@
 import { apiClient } from "../../api/api"
 
-export const getUsers = async () => {
-  try {
-    console.log("🌐 API GET: /auth/users")
-    const response = await apiClient.get("/auth/users")
+export const authActions = {
+  async login(credentials) {
+    try {
+      console.log("🔐 Attempting login with credentials:", { username: credentials.username })
 
-    if (response.success) {
-      // Return users from response.data.users to match database structure
-      return {
-        success: true,
-        data: response.data.users || [], // Extract users array from response
+      const loginData = {
+        username: credentials.username,
+        password: credentials.password,
+        remember: 0,
       }
-    } else {
-      return {
-        success: false,
-        error: response.error || "Error al obtener usuarios",
+
+      const response = await apiClient.post("/login", loginData)
+
+      if (response.token) {
+        console.log("✅ Login successful, token received")
+
+        // Store the token in the API client
+        apiClient.setToken(response.token)
+
+        // Create user object
+        const user = {
+          id: credentials.username,
+          username: credentials.username,
+          displayName: credentials.username,
+          token: response.token,
+          expiration: response.expiration,
+        }
+
+        return {
+          success: true,
+          user: user,
+          token: response.token,
+          expiration: response.expiration,
+        }
+      } else {
+        console.error("❌ Login failed: No token in response")
+        return {
+          success: false,
+          error: "Respuesta inválida del servidor",
+        }
       }
-    }
-  } catch (error) {
-    console.log("❌ getUsers error:", error.message)
-    return {
-      success: false,
-      error: error.message || "Error de conexión",
-    }
-  }
-}
+    } catch (error) {
+      console.error("❌ Login error:", error)
 
-export const authenticateUser = async ({ userId, password }) => {
-  try {
-    console.log("🌐 API POST: /auth/login")
-    const response = await apiClient.post("/auth/login", {
-      userId,
-      password,
-    })
-
-    if (response.success) {
-      return {
-        success: true,
-        data: response.data,
-      }
-    } else {
-      // Parse error message from response
-      let errorMessage = "Error de autenticación"
-
-      if (response.status === 401) {
-        errorMessage = "Contraseña incorrecta"
-      } else if (response.status === 404) {
-        errorMessage = "Usuario no encontrado"
-      } else if (response.status === 400) {
-        errorMessage = "Datos de login inválidos"
-      } else if (response.status === 500) {
-        errorMessage = "Error interno del servidor"
-      } else if (response.error) {
-        // Try to extract meaningful error from response
-        if (typeof response.error === "string") {
-          if (response.error.includes("Invalid password")) {
-            errorMessage = "Contraseña incorrecta"
-          } else if (response.error.includes("User not found")) {
-            errorMessage = "Usuario no encontrado"
-          } else {
-            errorMessage = response.error
-          }
+      // Handle CORS errors specifically
+      if (error.message.includes("configuración del servidor")) {
+        return {
+          success: false,
+          error: "Error de configuración del servidor. Contacte al administrador.",
         }
       }
 
       return {
         success: false,
-        error: errorMessage,
+        error: error.message || "Error de conexión. Intente nuevamente.",
       }
     }
-  } catch (error) {
-    console.log("❌ authenticateUser error:", error.message)
+  },
 
-    // Handle network errors
-    if (error.message.includes("Network") || error.message.includes("fetch")) {
-      return {
-        success: false,
-        error: "Error de conexión. Verifique su conexión a internet.",
-      }
-    }
+  async logout() {
+    try {
+      console.log("🚪 Logging out user...")
 
-    return {
-      success: false,
-      error: error.message || "Error de conexión",
-    }
-  }
-}
+      // Clear the token from API client
+      apiClient.clearToken()
 
-export const logoutUser = async () => {
-  try {
-    console.log("🌐 API POST: /auth/logout")
-    const response = await apiClient.post("/auth/logout")
-
-    if (response.success) {
       return {
         success: true,
-        data: response.data,
       }
-    } else {
+    } catch (error) {
+      console.error("❌ Logout error:", error)
+
+      // Even if logout fails, clear local token
+      apiClient.clearToken()
+
+      return {
+        success: true, // Always return success for logout
+      }
+    }
+  },
+
+  async refreshToken() {
+    try {
+      console.log("🔄 Refreshing token...")
+
+      // This would be implemented when refresh endpoint is available
+      // For now, just return current token status
+
       return {
         success: false,
-        error: response.error || "Error al cerrar sesión",
+        error: "Token refresh not implemented",
+      }
+    } catch (error) {
+      console.error("❌ Token refresh error:", error)
+
+      return {
+        success: false,
+        error: error.message || "Error al renovar token",
       }
     }
-  } catch (error) {
-    console.log("❌ logoutUser error:", error.message)
-    return {
-      success: false,
-      error: error.message || "Error de conexión",
-    }
-  }
+  },
 }

@@ -34,7 +34,18 @@ export const useLoginMutation = () => {
   const { setUser, clearPassword, setAuthToken } = useAuthStore()
 
   return useMutation({
-    mutationFn: authenticateUser,
+    mutationFn: async ({ userId, password }) => {
+      console.log("🔐 Attempting login for user:", userId)
+      const result = await authenticateUser(userId, password)
+
+      if (!result.success) {
+        console.log("❌ Login failed:", result.error)
+        throw new Error(result.error || "Error de autenticación")
+      }
+
+      console.log("✅ Login successful")
+      return result
+    },
     onSuccess: (response) => {
       if (response.success && response.data) {
         setUser(response.data.user)

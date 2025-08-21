@@ -1,6 +1,7 @@
 "use client"
 
-import { SafeAreaView, StatusBar, View, Text, Dimensions } from "react-native"
+import { StatusBar, View, Text, Dimensions } from "react-native"
+import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { BackButton } from "../buttons/BackButton"
 import { SyncButton } from "../buttons/SyncButton"
 import { LogoutButton } from "../buttons/LogoutButton"
@@ -15,20 +16,30 @@ export const MainLayout = ({
   showBackButton = false,
   showSyncButton = false,
   showLogoutButton = false,
-  showSearchButton = false,
+  showSearchButton = true,
   onBackPress,
 }) => {
+  const insets = useSafeAreaInsets()
   const { width, height } = Dimensions.get("window")
   const minDimension = Math.min(width, height)
 
-  // Calculate responsive sizes
-  const padding = Math.min(width * 0.02, height * 0.025)
-  const borderPadding = Math.min(width * 0.008, height * 0.01)
-  const titleFontSize = minDimension * 0.035
-  const subtitleFontSize = minDimension * 0.022
+  // Calculate responsive sizes - Made buttons bigger
+  const iconSize = minDimension * 0.04 // Increased from 0.025 to 0.04
+  const fontSize = minDimension * 0.025 // Increased from 0.018 to 0.025
+  const padding = Math.min(width * 0.025, height * 0.03) // Increased padding
+  const borderPadding = Math.min(width * 0.01, height * 0.015) // Increased border padding
+  const titleFontSize = minDimension * 0.035 // 3.5% for titles
+  const subtitleFontSize = minDimension * 0.022 // 2.2% for subtitles
 
   return (
-    <SafeAreaView className="flex-1" style={{ backgroundColor: colors.brand.green, padding: borderPadding }}>
+    <View
+      className="flex-1"
+      style={{
+        backgroundColor: colors.brand.green,
+        paddingLeft: Math.max(insets.left, borderPadding),
+        paddingRight: Math.max(insets.right, borderPadding),
+      }}
+    >
       <StatusBar barStyle="light-content" backgroundColor={colors.brand.green} />
 
       {/* Green border area with buttons */}
@@ -36,21 +47,22 @@ export const MainLayout = ({
         {/* Top buttons */}
         <View className="flex-row justify-between items-center" style={{ padding }}>
           {/* Top Left - Back button */}
-          <View style={{ width: width * 0.25 }}>{showBackButton && <BackButton onPress={onBackPress} />}</View>
+          <View style={{ width: width * 0.3 }}>{showBackButton && <BackButton onPress={onBackPress} />}</View>
 
           {/* Top Right - Sync or Logout button */}
-          <View style={{ width: width * 0.3 }} className="items-end">
+          <View style={{ width: width * 0.35 }} className="items-end">
             {showSyncButton && <SyncButton />}
             {showLogoutButton && !showSyncButton && <LogoutButton />}
           </View>
         </View>
 
-        {/* White content box with shadow */}
+        {/* White content box with shadow - Made smaller */}
         <View
           className="flex-1 bg-white rounded-2xl shadow-lg"
           style={{
-            marginHorizontal: borderPadding * 2,
-            marginBottom: borderPadding,
+            marginHorizontal: borderPadding * 3, // Increased margin to make content box smaller
+            marginBottom: borderPadding * 2,
+            marginTop: borderPadding,
           }}
         >
           {/* Title section */}
@@ -87,6 +99,6 @@ export const MainLayout = ({
           {showSearchButton && <SearchButton />}
         </View>
       </View>
-    </SafeAreaView>
+    </View>
   )
 }

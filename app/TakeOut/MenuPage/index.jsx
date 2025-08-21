@@ -39,7 +39,7 @@ export default function TakeOutMenuPage() {
       onBackPress={handleGoBack}
     >
       {/* Header with title and logo */}
-      <PageTitleWithLogo title="SACAR PRODUCTO DE BODEGA" logoSize="small" />
+      <PageTitleWithLogo title="SACAR PRODUCTO DE BODEGA" logoSize="medium" />
 
       {/* Content with equal-sized bento boxes */}
       <View className="flex-1 items-center justify-center" style={{ padding: contentPadding }}>
