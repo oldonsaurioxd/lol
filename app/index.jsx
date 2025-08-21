@@ -8,7 +8,7 @@ export default function Index() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      router.replace(routes.LOGIN);
+      router.replace(routes.SIMPLE_LOGIN);
     }, 1000);
 
   }, []);

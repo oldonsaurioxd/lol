@@ -9,8 +9,8 @@ export const SecondaryLayout = ({ children }) => {
     <SafeAreaView className="flex-1" style={{ backgroundColor: colors.brand.green, padding: borderPadding }}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand.green} />
 
-      {/* Bigger white content box with shadow */}
-      <View className="flex-1 bg-white rounded-2xl shadow-lg" />
+
+      <View className="flex-1 bg-white rounded-2xl shadow-lg">{children}</View>
     </SafeAreaView>
   )
 }

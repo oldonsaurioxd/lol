@@ -1,6 +1,7 @@
 export const routes = {
-  LOGIN: "/Auth/LoginPage",
+  LOGIN: "/Auth/SimpleLogin",
   LOGIN_QR: "/Auth/LoginQRPage",
+  SIMPLE_LOGIN: "/Auth/SimpleLogin",
   MAIN_MENU: "/MainMenu",
   POWER_OFF: "/Auth/PowerOff",
   TAKE_OUT_MENU: "/TakeOut/MenuPage",

@@ -14,6 +14,7 @@ export const MainLayout = ({
   showBackButton = false,
   showSyncButton = false,
   showLogoutButton = false,
+  showSearchButton = true,
   onBackPress,
   onSyncPress,
   onSearchPress,
@@ -139,12 +140,15 @@ export const MainLayout = ({
           </TouchableOpacity>
 
           {/* Bottom Right - Search button */}
-          <TouchableOpacity onPress={handleSearch} className="flex-row items-center">
-            <Search size={iconSize} color="white" />
-            <Text className="text-white font-bold ml-2" style={{ fontSize }}>
-              CONSULTAR PRODUCTO
-            </Text>
-          </TouchableOpacity>
+          {showSearchButton && (
+            <TouchableOpacity onPress={handleSearch} className="flex-row items-center">
+              <Search size={iconSize} color="white" />
+              <Text className="text-white font-bold ml-2" style={{ fontSize }}>
+                CONSULTAR PRODUCTO
+              </Text>
+            </TouchableOpacity>
+          )}
+
         </View>
       </View>
     </SafeAreaView>
