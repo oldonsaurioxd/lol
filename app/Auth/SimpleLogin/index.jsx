@@ -24,7 +24,6 @@ export default function SimpleLoginPage() {
   const { width, height } = Dimensions.get("window")
   const minDimension = Math.min(width, height)
 
-  const { setSelectedUser, clearPassword } = useAuthStore()
   const loginMutation = useLoginMutation()
 
   const handleLogin = () => {
@@ -58,10 +57,6 @@ export default function SimpleLoginPage() {
     )
   }
 
-  const handleSearch = () => {
-    router.push(routes.CONSULT_SCAN)
-  }
-
   const focusUsernameInput = () => {
     usernameInputRef.current?.focus()
   }
@@ -81,7 +76,7 @@ export default function SimpleLoginPage() {
   const errorBoxHeight = height * 0.08 // Fixed height for error box
 
   return (
-    <MainLayout onSearchPress={handleSearch}>
+    <MainLayout showSearchButton={false}>
       <View className="flex-1">
         <PageTitleWithLogo title="INICIAR SESIÓN" logoSize="large" />
 

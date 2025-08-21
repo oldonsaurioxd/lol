@@ -23,14 +23,6 @@ export default function TakeOutMenuPage() {
     router.push(routes.MAIN_MENU)
   }
 
-  const handleSync = () => {
-    console.log("Syncing data...")
-  }
-
-  const handleSearch = () => {
-    router.push(routes.CONSULT_SCAN)
-  }
-
   const handleTrabajarOrden = () => {
     router.push(routes.TAKE_OUT_ORDERS)
   }
@@ -43,9 +35,8 @@ export default function TakeOutMenuPage() {
     <MainLayout
       showBackButton={true}
       showSyncButton={true}
+      showSearchButton={true}
       onBackPress={handleGoBack}
-      onSyncPress={handleSync}
-      onSearchPress={handleSearch}
     >
       {/* Header with title and logo */}
       <PageTitleWithLogo title="SACAR PRODUCTO DE BODEGA" logoSize="small" />
